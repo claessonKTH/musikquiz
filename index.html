@@ -66,8 +66,9 @@ select:disabled,input:disabled{opacity:.6}
   <section id="tipssec" hidden>
     <h2>Del 1: Tipsrunda</h2>
     <p class="sub" id="tipsnote">Tryck på 1, X eller 2. Svaren sparas direkt.</p>
+    <button type="button" class="go" id="tipsshow" hidden style="background:var(--line)">Visa mina tipssvar</button>
     <div id="tips"></div>
-    <div class="card"><label for="tie">Utslagsfråga: Vilket år bildades The Rolling Stones?</label><input id="tie" inputmode="numeric" placeholder="År"></div>
+    <div class="card" id="tiecard"><label for="tie">Utslagsfråga: Vilket år bildades The Rolling Stones?</label><input id="tie" inputmode="numeric" placeholder="År"></div>
   </section>
 
   <section id="musicsec" hidden>
@@ -115,6 +116,7 @@ $("tips").addEventListener("click", e => {
   const cur = (mine.tips || {})[i];
   put("tips/" + i, cur === b.dataset.s ? null : b.dataset.s);
 });
+$("tipsshow").addEventListener("click", () => { const h = $("tips").hidden = !$("tips").hidden; $("tiecard").hidden = h; $("tipsshow").textContent = h ? "Visa mina tipssvar" : "Dölj mina tipssvar"; render.keep = !h; });
 $("tie").addEventListener("change", e => { if (state.phase === "tips") put("tie", e.target.value.trim() || null); });
 
 function sel(k, i, list, val, dis){
@@ -166,6 +168,10 @@ function render(){
   $("tipssec").hidden = !(joined && (p === "tips" || p === "music" || p === "done"));
   $("musicsec").hidden = !(joined && (p === "music" || p === "done"));
   $("cur").hidden = p !== "music";
+  const main = document.querySelector("main");
+  if (p === "music" || p === "done") { main.insertBefore($("musicsec"), $("boardsec")); if (p === "done") main.insertBefore($("boardsec"), $("musicsec")); }
+  if (!render.keep) { $("tips").hidden = p === "music" || p === "done"; $("tiecard").hidden = p === "music" || p === "done"; }
+  $("tipsshow").hidden = !(p === "music" || p === "done");
   const st = $("status"); st.classList.toggle("wait", p !== "tips" && p !== "music");
   st.textContent = !joined ? "Skriv ditt namn för att vara med"
     : p === "lobby" ? "Väntar på start …"
