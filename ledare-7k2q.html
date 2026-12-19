@@ -3,165 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Musikquiz – ledare</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Musikquizz för Rosenmalms Kulturförening Dec 2026 – ledare</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14101f;--card:#221a35;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760}
+:root{--bg:#14101f;--card:#221a35;--line:#3a2e55;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760;--gold:#ffc94d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-h1{font:400 44px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.5px;margin:0}
-.sub{color:var(--dim);margin:4px 0 18px}
-.count{font:400 88px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc);text-align:center;margin:6px 0 0}
-.of{text-align:center;color:var(--dim);margin:0 0 14px}
-.player{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#000}
+main{max-width:600px;margin:0 auto;padding:16px 16px 60px}
+h1{font:400 38px/1.05 "Bebas Neue",Impact,sans-serif;margin:0}
+h2{font:400 28px/1.1 "Bebas Neue",Impact,sans-serif;margin:24px 0 6px;color:var(--acc)}
+.dim{color:var(--dim)}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+button{font:600 17px Inter,system-ui,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 16px;cursor:pointer;color:var(--ink);background:var(--line);width:100%}
+button.main{background:var(--acc);color:#fff;font-size:19px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.big{font:400 80px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc);text-align:center;margin:0}
+.player{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#000;margin-top:10px}
 .player iframe{position:absolute;inset:0;width:100%;height:80px;border:0}
 .cover{position:absolute;left:0;top:0;bottom:0;right:64px;background:var(--card);display:flex;align-items:center;padding:0 16px;font-weight:600;color:var(--dim);border-right:2px solid var(--acc)}
 .cover.off{display:none}
-.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
-button,.btn{font:600 17px Inter,system-ui,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 16px;cursor:pointer;color:var(--ink);background:var(--card);text-decoration:none;display:flex;align-items:center;justify-content:center}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.big{background:var(--acc);color:#fff;font-size:19px}
-.timer{font:400 64px/1 "Bebas Neue",Impact,sans-serif;text-align:center;margin:14px 0 0;min-height:64px}
+.timer{font:400 56px/1 "Bebas Neue",Impact,sans-serif;text-align:center;min-height:56px;margin-top:10px}
 .timer.done{color:var(--acc)}
-.ans{background:var(--card);border-radius:12px;padding:16px;margin-top:14px;display:none}
-.ans.show{display:block}
-.ans b{display:block;font-size:22px}
-.ans span{color:var(--dim)}
-.ans a{color:var(--ok);font-weight:600}
-.small{font-size:14px;min-height:44px}
-details{margin-top:28px;background:var(--card);border-radius:12px;padding:12px 16px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-ol{padding-left:22px;margin:10px 0 0}
-li{margin:6px 0}
-li a{color:var(--ok)}
+.ans{background:#1a1429;border-radius:10px;padding:12px;margin-top:10px}
+.ans b{display:block;font-size:20px}
+.prog{height:10px;background:#1a1429;border-radius:6px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.board{list-style:none;padding:0;margin:0}
+.board li{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.board li:last-child{border:0}
+.board .pos{font:400 24px/1 "Bebas Neue",Impact,sans-serif;color:var(--dim);text-align:center}
+.board li:first-child .pos{color:var(--gold)}
+.board .pts{font:400 26px/1 "Bebas Neue",Impact,sans-serif}
+.board .tie{font-size:13px;color:var(--dim)}
+#qr{background:#fff;padding:12px;border-radius:12px;width:max-content;margin:8px auto}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+ol.f{padding-left:22px;margin:8px 0 0}
+.danger{background:#5a2030}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Musikrunda</h1>
-  <p class="sub">Ledarsida · bara för dig som spelar låtarna</p>
-  <details open>
-    <summary>Svarssidan för deltagarna</summary>
-    <p style="margin:8px 0">Låt alla skanna koden med kameran, eller skicka länken:</p>
-    <div id="qr" style="background:#fff;padding:12px;border-radius:12px;width:max-content;margin:0 auto"></div>
-    <p style="text-align:center;word-break:break-all"><a id="plink" style="color:var(--ok)"></a></p>
+  <h1>Musikquizz för Rosenmalms Kulturförening Dec 2026</h1>
+  <p class="dim" style="margin:4px 0 0">Ledarsida</p>
+  <p class="dim" id="conn">Ansluter …</p>
+
+  <details class="card" id="qrdet" open>
+    <summary>QR-kod till svarssidan</summary>
+    <div id="qr"></div>
+    <p style="text-align:center;word-break:break-all;margin:0"><a id="plink" style="color:var(--ok)"></a></p>
   </details>
 
-  <p class="count" id="num">1</p>
-  <p class="of" id="of">av 15</p>
-
-  <div class="player">
-    <iframe id="sp" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager" title="Spotify-spelare"></iframe>
-    <div class="cover" id="cover">Hemlig låt – tryck ▶ till höger</div>
-  </div>
-  <p class="hint">Spela ungefär 30 sekunder och tryck sedan på Nästa låt när alla har hunnit skriva. Syns titeln ändå, eller går det inte att trycka på ▶? <a href="#" id="toggle" style="color:var(--dim)">Visa hela spelaren</a>.</p>
-
-  <div class="timer" id="timer"></div>
-  <div class="row">
-    <button id="tbtn">Starta 30 s</button>
-    <button id="show">Visa svaret</button>
-  </div>
-
-  <div class="ans" id="ans"></div>
-
-  <div class="row">
-    <button id="prev">← Föregående</button>
-    <button id="next" class="big">Nästa låt →</button>
+  <div class="card">
+    <div class="dim" id="phase"></div>
+    <div class="big" id="num" hidden></div>
+    <div id="answered" hidden><div class="dim" id="anstext"></div><div class="prog"><i id="ansbar"></i></div></div>
+    <div id="playwrap" hidden>
+      <div class="player">
+        <iframe id="sp" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify-spelare"></iframe>
+        <div class="cover" id="cover">Hemlig låt – tryck ▶ till höger</div>
+      </div>
+      <p class="dim" style="font-size:13px;margin:6px 0 0">Syns titeln, eller går det inte att trycka på ▶? <a href="#" id="toggle" style="color:var(--dim)">Visa hela spelaren</a></p>
+      <div class="timer" id="timer"></div>
+      <div class="row"><button id="tbtn">Starta 30 s</button><button id="show">Visa svaret</button></div>
+      <div class="ans" id="ans" hidden></div>
+    </div>
+    <button class="main" id="next" style="margin-top:14px"></button>
   </div>
 
-  <details>
-    <summary>Rättningskod (visa när alla är klara)</summary>
-    <p class="count" style="font-size:64px">ZIGGY</p>
-    <p class="of">Alla skriver in koden längst ner på svarssidan och får sin poäng direkt.</p>
+  <section>
+    <h2>Ställning</h2>
+    <div class="card"><ol class="board" id="board"></ol><p class="dim" id="nobody" style="margin:0">Inga deltagare än.</p></div>
+  </section>
+
+  <details class="card">
+    <summary>Facit</summary>
+    <p class="dim" style="margin:6px 0 0">Tipsrunda: 1:1 2:2 3:1 4:X 5:X 6:2 7:1 8:2 9:2 10:X 11:1 12:X 13:2 14:X 15:1 16:X 17:1 18:2 19:1 20:X · Utslagsfråga: 1962</p>
+    <ol class="f" id="facit"></ol>
   </details>
-  <details>
-    <summary>Facit för alla låtar</summary>
-    <ol id="all"></ol>
+
+  <details class="card">
+    <summary>Nollställ quizet</summary>
+    <p class="dim">Tar bort alla deltagare och svar och börjar om från start.</p>
+    <button class="danger" id="reset">Nollställ</button>
   </details>
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const purl = new URL("./", location.href).href;
-document.getElementById("plink").href = purl; document.getElementById("plink").textContent = purl;
-try { new QRCode(document.getElementById("qr"), { text: purl, width: 200, height: 200 }); } catch (e) { document.getElementById("qr").style.display = "none"; }
-const songs = [
-  ["Dire Straits","Sultans of Swing",1978,"6cr6UDpkjEaMQ80OjWqEBQ"],
-  ["Gyllene Tider","När vi två blir en",1980,"2EKzS2s2VKnbQ7jxyk2WHi"],
-  ["David Bowie","”Heroes”",1977,"7Jh1bpe76CNTCgdgAdBw4Z"],
-  ["Eurythmics","Sweet Dreams (Are Made of This)",1983,"4SbnWCo2NGapRoStOcvb5A"],
-  ["ABBA","SOS",1975,"2c6BNK8IQjsFdUznUBDe4N"],
-  ["The Clash","London Calling",1979,"5jzma6gCzYtKB1DbEwFZKH"],
-  ["Freestyle","Vill ha dig",1981,"1ecJdAizaDklfgCVtEUQsG"],
-  ["Kate Bush","Wuthering Heights",1978,"5YSI1311X8t31PBjkBG4CZ"],
-  ["Europe","The Final Countdown",1986,"3MrRksHupTVEQ7YbA0FsZK"],
-  ["Talking Heads","Once in a Lifetime",1980,"38Ngied9rBORlAbLYNCl4k"],
-  ["Ted Gärdestad","Sol, vind och vatten",1972,"3IWvT6iwQkeNkUv1TtOVSe"],
-  ["Depeche Mode","Just Can't Get Enough",1981,"0qi4b1l0eT3jpzeNHeFXDT"],
-  ["The Police","Message in a Bottle",1979,"1oYYd2gnWZYrt89EBXdFiO"],
-  ["Roxette","The Look",1989,"1aYkkrAbPmMuorVz5HWIqE"],
-  ["Queen","Another One Bites the Dust",1980,"5vdp5UmvTsnMEMESIF2Ym7"]
-];
+const SONGS = [["Dire Straits", "Sultans of Swing", 1978, "6cr6UDpkjEaMQ80OjWqEBQ"], ["The Beatles", "Hey Jude", 1968, "0aym2LBJBk9DAYuHHutrIl"], ["Gyllene Tider", "När vi två blir en", 1981, "2EKzS2s2VKnbQ7jxyk2WHi"], ["David Bowie", "Heroes", 1977, "7Jh1bpe76CNTCgdgAdBw4Z"], ["Michael Jackson", "Billie Jean", 1983, "7J1uxwnxfQLu4APicE5Rnj"], ["Eurythmics", "Sweet Dreams (Are Made of This)", 1983, "4SbnWCo2NGapRoStOcvb5A"], ["The Rolling Stones", "(I Can't Get No) Satisfaction", 1965, "2PzU4IB8Dr6mxV3lHuaG34"], ["ABBA", "SOS", 1975, "2c6BNK8IQjsFdUznUBDe4N"], ["Toto", "Africa", 1982, "2374M0fQpWi3dLnB54qaLX"], ["The Clash", "London Calling", 1979, "5jzma6gCzYtKB1DbEwFZKH"], ["Herreys", "Diggiloo Diggiley", 1984, "4NzirQ4BrNkVaPEla2ipG4"], ["Freestyle", "Vill ha dig", 1981, "1ecJdAizaDklfgCVtEUQsG"], ["The Doors", "Light My Fire", 1967, "5uvosCdMlFdTXhoazkTI5R"], ["Kate Bush", "Wuthering Heights", 1978, "5YSI1311X8t31PBjkBG4CZ"], ["Bruce Springsteen", "Born in the U.S.A.", 1984, "0dOg1ySSI7NkpAe89Zo0b9"], ["Europe", "The Final Countdown", 1986, "3MrRksHupTVEQ7YbA0FsZK"], ["The Beach Boys", "Good Vibrations", 1966, "5t9KYe0Fhd5cW6UYT4qP8f"], ["Talking Heads", "Once in a Lifetime", 1980, "38Ngied9rBORlAbLYNCl4k"], ["Bee Gees", "Stayin' Alive", 1977, "13SpmZVSu9m6SmsQuCYpF3"], ["Ted Gärdestad", "Sol, vind och vatten", 1972, "3IWvT6iwQkeNkUv1TtOVSe"], ["Madonna", "Like a Virgin", 1984, "1ZPlNanZsJSPK5h9YZZFbZ"], ["Depeche Mode", "Just Can't Get Enough", 1981, "0qi4b1l0eT3jpzeNHeFXDT"], ["Simon & Garfunkel", "Mrs. Robinson", 1968, "0iOZM63lendWRTTeKhZBSC"], ["The Police", "Message in a Bottle", 1979, "1oYYd2gnWZYrt89EBXdFiO"], ["Fleetwood Mac", "Go Your Own Way", 1977, "07GvNcU1WdyZJq3XxP0kZa"], ["Eva Dahlgren", "Ängeln i rummet", 1989, "2UDADgwsXreo0c6ylxzb2Y"], ["Kiss", "I Was Made for Lovin' You", 1979, "07q0QVgO56EorrSGHC48y3"], ["Roxette", "The Look", 1989, "1aYkkrAbPmMuorVz5HWIqE"], ["ABBA", "Dancing Queen", 1976, "0GjEhVFGZW8afUYGChu3Rr"], ["Queen", "Another One Bites the Dust", 1980, "5vdp5UmvTsnMEMESIF2Ym7"]];
+const KEY = ["1", "2", "1", "X", "X", "2", "1", "2", "2", "X", "1", "X", "2", "X", "1", "X", "1", "2", "1", "X"];
+const TIE = 1962;
+const N = SONGS.length;
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const link = id => "https://open.spotify.com/track/" + id;
-let i = 0, tick = null, left = 0;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-try { i = Math.min(14, Math.max(0, parseInt(localStorage.getItem("mq-i") || "0", 10) || 0)); } catch (e) {}
+const purl = new URL("./", location.href).href;
+$("plink").href = purl; $("plink").textContent = purl;
+try { new QRCode($("qr"), { text: purl, width: 200, height: 200 }); } catch (e) { $("qr").hidden = true; }
+$("facit").innerHTML = SONGS.map(s => "<li>" + esc(s[0]) + " – " + esc(s[1]) + " (" + s[2] + ")</li>").join("");
 
-function stopTimer(){ clearInterval(tick); tick = null; $("timer").textContent = ""; $("timer").classList.remove("done"); $("tbtn").textContent = "Starta 30 s"; }
+firebase.initializeApp({"projectId":"musikquiz-claesson","databaseURL":"https://musikquiz-claesson-default-rtdb.europe-west1.firebasedatabase.app"});
+const db = firebase.database();
+let state = { phase: "lobby", song: 0 }, players = {}, shownSong = -1, tick = null;
 
-function render(){
-  const [a, t, y, id] = songs[i];
-  $("num").textContent = i + 1;
-  $("of").textContent = "av " + songs.length;
-  $("sp").src = "https://open.spotify.com/embed/track/" + id + "?utm_source=generator&theme=0";
-  $("cover").textContent = "Hemlig låt " + (i + 1) + " – tryck ▶ till höger";
-  $("cover").classList.remove("off");
-  $("toggle").textContent = "Visa hela spelaren";
-  $("ans").classList.remove("show");
-  $("ans").innerHTML = "<b>" + esc(a) + "</b><span>" + esc(t) + " · " + y + "</span><p style='margin:10px 0 0'><a href='" + link(id) + "'>Öppna i Spotify-appen</a></p>";
-  $("show").textContent = "Visa svaret";
-  $("prev").disabled = i === 0;
-  $("next").textContent = i === songs.length - 1 ? "Klart!" : "Nästa låt →";
-  stopTimer();
-  try { localStorage.setItem("mq-i", i); } catch (e) {}
+function score(p){
+  let s = 0;
+  if (state.phase !== "lobby" && state.phase !== "tips") KEY.forEach((k, i) => { if ((p.tips || {})[i] === k) s++; });
+  const upto = state.phase === "done" ? N : state.phase === "music" ? state.song : 0;
+  for (let i = 0; i < upto; i++) {
+    const a = (p.songs || {})[i]; if (!a) continue;
+    if (a.a === SONGS[i][0]) s++;
+    if (a.t === SONGS[i][1]) s++;
+    if (/^\d{4}$/.test(a.y || "") && Math.abs(+a.y - SONGS[i][2]) <= 2) s++;
+  }
+  return s;
 }
-
-$("next").addEventListener("click", () => { if (i < songs.length - 1) { i++; render(); window.scrollTo(0,0); } else { document.querySelector("details").open = true; } });
-$("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
-$("show").addEventListener("click", () => {
-  const s = $("ans").classList.toggle("show");
-  $("show").textContent = s ? "Dölj svaret" : "Visa svaret";
+function computeBoard(){
+  return Object.entries(players).filter(([, p]) => p && p.name)
+    .map(([id, p]) => ({ id, n: p.name, s: score(p), d: /^\d{4}$/.test(p.tie || "") ? Math.abs(+p.tie - TIE) : 999, tie: p.tie || "" }))
+    .sort((a, b) => b.s - a.s || a.d - b.d || a.n.localeCompare(b.n, "sv"));
+}
+let lastBoard = "";
+function publishBoard(){
+  const b = computeBoard();
+  $("nobody").hidden = b.length > 0;
+  $("board").innerHTML = b.map((r, k) => "<li><span class='pos'>" + (k+1) + "</span><span>" + esc(r.n) + "</span><span class='tie'>" + (r.tie ? "utsl. " + esc(r.tie) : "") + "</span><span class='pts'>" + r.s + "</span></li>").join("");
+  const pub = JSON.stringify(b.map(r => ({ id: r.id, n: r.n, s: r.s })));
+  if (pub !== lastBoard) { lastBoard = pub; db.ref("quiz/board").set(JSON.parse(pub)); }
+}
+function stopTimer(){ clearInterval(tick); tick = null; $("timer").textContent = ""; $("timer").classList.remove("done"); $("tbtn").textContent = "Starta 30 s"; }
+function render(){
+  const p = state.phase, names = Object.values(players).filter(x => x && x.name);
+  $("phase").textContent = p === "lobby" ? names.length + " deltagare har gått med. Starta tipsrundan när alla är inne."
+    : p === "tips" ? "Tipsrundan pågår. Lås den när alla har svarat."
+    : p === "music" ? "Musikrundan" : "Quizet är slut.";
+  $("num").hidden = p !== "music";
+  $("num").innerHTML = "Låt " + (state.song + 1) + " <span style='font-size:32px;color:var(--dim)'>av " + N + "</span>";
+  $("playwrap").hidden = p !== "music";
+  $("answered").hidden = !(p === "tips" || p === "music");
+  if (p === "tips") {
+    const done = names.filter(x => Object.keys(x.tips || {}).length >= 20).length;
+    $("anstext").textContent = done + " av " + names.length + " har svarat på alla 20 frågor";
+    $("ansbar").style.width = (names.length ? 100 * done / names.length : 0) + "%";
+  }
+  if (p === "music") {
+    const i = state.song, done = names.filter(x => { const a = (x.songs || {})[i]; return a && a.a && a.t; }).length;
+    $("anstext").textContent = done + " av " + names.length + " har svarat på låt " + (i + 1);
+    $("ansbar").style.width = (names.length ? 100 * done / names.length : 0) + "%";
+    if (shownSong !== i) {
+      shownSong = i; const s = SONGS[i];
+      $("sp").src = "https://open.spotify.com/embed/track/" + s[3] + "?utm_source=generator&theme=0";
+      $("cover").textContent = "Hemlig låt " + (i + 1) + " – tryck ▶ till höger"; $("cover").classList.remove("off"); $("toggle").textContent = "Visa hela spelaren";
+      $("ans").hidden = true; $("ans").innerHTML = "<b>" + esc(s[0]) + "</b>" + esc(s[1]) + " · " + s[2]; $("show").textContent = "Visa svaret";
+      stopTimer();
+    }
+  }
+  $("next").textContent = p === "lobby" ? "Starta tipsrundan"
+    : p === "tips" ? "Lås tipsrundan och starta låt 1"
+    : p === "music" ? (state.song < N - 1 ? "Lås låt " + (state.song + 1) + " och gå till låt " + (state.song + 2) : "Lås sista låten och visa slutresultatet")
+    : "Quizet är slut";
+  $("next").disabled = p === "done";
+  publishBoard();
+}
+let confirmNext = 0;
+$("next").addEventListener("click", () => {
+  const p = state.phase;
+  if (Date.now() - confirmNext > 3000) { confirmNext = Date.now(); const t = $("next").textContent; $("next").textContent = "Tryck igen för att bekräfta"; setTimeout(() => { if ($("next").textContent.startsWith("Tryck igen")) $("next").textContent = t; }, 3000); return; }
+  confirmNext = 0;
+  const ns = p === "lobby" ? { phase: "tips", song: 0 }
+    : p === "tips" ? { phase: "music", song: 0 }
+    : p === "music" ? (state.song < N - 1 ? { phase: "music", song: state.song + 1 } : { phase: "done", song: N - 1 })
+    : state;
+  db.ref("quiz/state").set(ns);
 });
-$("toggle").addEventListener("click", e => {
-  e.preventDefault();
-  const off = $("cover").classList.toggle("off");
-  $("toggle").textContent = off ? "Dölj titeln igen" : "Visa hela spelaren";
-});
+$("show").addEventListener("click", () => { const h = $("ans").hidden = !$("ans").hidden; $("show").textContent = h ? "Visa svaret" : "Dölj svaret"; });
+$("toggle").addEventListener("click", e => { e.preventDefault(); const off = $("cover").classList.toggle("off"); $("toggle").textContent = off ? "Dölj titeln igen" : "Visa hela spelaren"; });
 $("tbtn").addEventListener("click", () => {
   if (tick) { stopTimer(); return; }
-  left = 30; $("timer").textContent = left; $("tbtn").textContent = "Stoppa";
-  tick = setInterval(() => {
-    left--;
-    if (left > 0) { $("timer").textContent = left; return; }
-    clearInterval(tick); tick = null;
-    $("timer").textContent = "Tiden är ute!"; $("timer").classList.add("done");
-    $("tbtn").textContent = "Starta 30 s";
-    try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch (e) {}
-  }, 1000);
+  let left = 30; $("timer").textContent = left; $("tbtn").textContent = "Stoppa";
+  tick = setInterval(() => { left--; if (left > 0) { $("timer").textContent = left; return; } clearInterval(tick); tick = null; $("timer").textContent = "Tiden är ute!"; $("timer").classList.add("done"); $("tbtn").textContent = "Starta 30 s"; try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch (e) {} }, 1000);
+});
+let resetArm = 0;
+$("reset").addEventListener("click", () => {
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); $("reset").textContent = "Säker? Tryck igen för att radera allt"; setTimeout(() => { $("reset").textContent = "Nollställ"; }, 4000); return; }
+  resetArm = 0; $("reset").textContent = "Nollställ";
+  db.ref("quiz").set({ state: { phase: "lobby", song: 0 } }); shownSong = -1;
 });
 
-$("all").innerHTML = songs.map(([a, t, y, id]) =>
-  "<li><b>" + esc(a) + "</b> – " + esc(t) + " (" + y + ") · <a href='" + link(id) + "'>Spotify</a></li>").join("");
-
-render();
+db.ref("quiz/state").on("value", s => { state = Object.assign({ phase: "lobby", song: 0 }, s.val() || {}); render(); });
+db.ref("quiz/players").on("value", s => { players = s.val() || {}; render(); });
+db.ref(".info/connected").on("value", s => { $("conn").textContent = s.val() ? "Ansluten ✓" : "Ansluter …"; });
 }
 </script>
 </body>

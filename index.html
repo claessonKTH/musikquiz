@@ -3,202 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Musikquiz – svara här</title>
+<title>Musikquizz för Rosenmalms Kulturförening Dec 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14101f;--card:#221a35;--line:#3a2e55;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760;--bad:#ff6b6b}
+:root{--bg:#14101f;--card:#221a35;--line:#3a2e55;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760;--gold:#ffc94d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:600px;margin:0 auto;padding:20px 16px 60px}
-h1{font:400 46px/1 "Bebas Neue",Impact,sans-serif;margin:0}
-h2{font:400 32px/1.1 "Bebas Neue",Impact,sans-serif;margin:34px 0 6px;color:var(--acc)}
-.sub{color:var(--dim);margin:4px 0 16px}
-label{display:block;font-weight:600;margin:12px 0 4px}
-input,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-input:focus{outline:2px solid var(--acc);border-color:transparent}
-.q{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+main{max-width:600px;margin:0 auto;padding:16px 16px 60px}
+h1{font:400 38px/1.05 "Bebas Neue",Impact,sans-serif;margin:0}
+h2{font:400 30px/1.1 "Bebas Neue",Impact,sans-serif;margin:26px 0 6px;color:var(--acc)}
+.sub,.dim{color:var(--dim)}
+.status{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;font-weight:600;padding:10px 14px;border-radius:0 0 12px 12px;margin:0 -16px 14px;text-align:center}
+.status.wait{background:var(--line)}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:#1a1429;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+select:disabled,input:disabled{opacity:.6}
+.go{font:600 18px Inter,system-ui,sans-serif;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;margin-top:12px;cursor:pointer}
 .q p{margin:0 0 10px;font-weight:600}
 .opts{display:grid;gap:8px}
 .opts button{display:flex;gap:10px;align-items:center;text-align:left;font:15px Inter,system-ui,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
 .opts button.on{border-color:var(--acc);background:#3b1d3a}
 .opts button.on b{background:var(--acc)}
-.opts button.right{border-color:var(--ok)}
-.opts button.right b{background:var(--ok);color:#000}
-.song{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;align-items:end}
-.song .n{grid-column:1/-1;font:400 24px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc)}
-.song label{margin:0 0 2px;font-size:13px;color:var(--dim)}
-.song input,.song select{padding:10px;appearance:auto}
-@media(max-width:420px){.song{grid-template-columns:1fr 1fr}.song .yr{grid-column:1/-1}}
-.go{font:600 18px Inter,system-ui,sans-serif;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--acc);color:#fff;margin-top:10px;cursor:pointer}
-.msg{color:var(--bad);min-height:24px;margin:8px 0 0}
-.score{font:400 72px/1 "Bebas Neue",Impact,sans-serif;text-align:center;margin:20px 0 0}
-.score small{display:block;font:14px Inter,system-ui,sans-serif;color:var(--dim)}
-.fix{font-size:13px;color:var(--dim)}
-.pt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;font:600 14px Inter,system-ui,sans-serif;background:transparent;color:var(--bad);cursor:pointer;min-height:36px}
-.pt.y{color:var(--ok);border-color:var(--ok)}
-.corr{color:var(--dim);font-size:14px;margin-top:6px}
-.saved{color:var(--dim);font-size:13px;text-align:center;margin-top:30px}
+.opts button:disabled{cursor:default}
+.big{font:400 64px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc)}
+.saved{font-size:13px;color:var(--ok);min-height:20px;margin-top:8px}
+.board{list-style:none;padding:0;margin:0}
+.board li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.board li:last-child{border:0}
+.board li.me{background:#3b1d3a;border-radius:8px}
+.board .pos{font:400 24px/1 "Bebas Neue",Impact,sans-serif;color:var(--dim);text-align:center}
+.board li:first-child .pos{color:var(--gold)}
+.board .pts{font:400 26px/1 "Bebas Neue",Impact,sans-serif}
+.old{font-size:14px;color:var(--dim);padding:6px 0;border-bottom:1px solid var(--line)}
+.err{color:#ff8a8a}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Musikquiz</h1>
-  <p class="sub">60-, 70- och 80-tal · svara på din egen telefon. Svaren sparas i telefonen, även om du stänger sidan.</p>
+  <div class="status wait" id="status">Ansluter …</div>
+  <h1>Musikquizz för Rosenmalms Kulturförening Dec 2026</h1>
+  <p class="sub" id="hello">60-, 70- och 80-tal</p>
 
-  <label for="team">Ditt namn eller lagnamn</label>
-  <input id="team" autocomplete="off" placeholder="t.ex. Glamrockarna">
+  <div class="card" id="join" hidden>
+    <label for="name">Ditt namn eller lagnamn</label>
+    <input id="name" autocomplete="off" maxlength="30" placeholder="t.ex. Glamrockarna">
+    <button class="go" id="joinbtn">Gå med i quizet</button>
+  </div>
 
-  <h2>Del 1: Tipsrunda</h2>
-  <p class="sub">Tryck på 1, X eller 2. Ett rätt svar ger 1 poäng.</p>
-  <div id="tips"></div>
+  <section id="boardsec" hidden>
+    <h2>Ställning</h2>
+    <div class="card"><ol class="board" id="board"></ol><p class="dim" id="boardnote" style="margin:8px 0 0;font-size:13px"></p></div>
+  </section>
 
-  <h2>Utslagsfråga</h2>
-  <label for="tie">Vilket år bildades The Rolling Stones?</label>
-  <input id="tie" inputmode="numeric" placeholder="År">
+  <section id="lobby" hidden>
+    <div class="card"><p style="margin:0">Du är med! Vänta tills quizledaren startar tipsrundan.</p></div>
+  </section>
 
-  <h2>Del 2: Musikrunda</h2>
-  <p class="sub">Quizledaren spelar 15 låtar. Välj artist och titel i listorna och skriv in året. Det ger 1 poäng var för artist och titel, och 1 bonuspoäng om året stämmer inom ±2 år.</p>
-  <div id="songs"></div>
+  <section id="tipssec" hidden>
+    <h2>Del 1: Tipsrunda</h2>
+    <p class="sub" id="tipsnote">Tryck på 1, X eller 2. Svaren sparas direkt.</p>
+    <div id="tips"></div>
+    <div class="card"><label for="tie">Utslagsfråga: Vilket år bildades The Rolling Stones?</label><input id="tie" inputmode="numeric" placeholder="År"></div>
+  </section>
 
-  <h2>Rättning</h2>
-  <p class="sub">När alla är klara visar quizledaren en rättningskod.</p>
-  <label for="code">Rättningskod</label>
-  <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Koden från quizledaren">
-  <button class="go" id="check">Rätta mina svar</button>
-  <p class="msg" id="msg"></p>
-  <div id="result"></div>
-  <p class="saved">Byter du telefon försvinner svaren. Svara därför på samma telefon hela tiden.</p>
+  <section id="musicsec" hidden>
+    <h2>Del 2: Musikrunda</h2>
+    <div class="card" id="cur"></div>
+    <details id="olddet"><summary class="dim" style="cursor:pointer;min-height:32px">Dina tidigare svar</summary><div id="old"></div></details>
+  </section>
+
+  <p class="dim" id="err" style="margin-top:30px;font-size:13px"></p>
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 {
-const Q = [
- ["I vilket band spelade Benny Andersson innan ABBA?","Hep Stars","Hootenanny Singers","Tages"],
- ["Vilken Queen-medlem skrev ”Another One Bites the Dust”?","Freddie Mercury","Brian May","John Deacon"],
- ["Vem ersatte Bon Scott som sångare i AC/DC 1980?","Brian Johnson","Axl Rose","Ronnie James Dio"],
- ["Var föddes Freddie Mercury?","Indien","Zanzibar","Egypten"],
- ["Vilket år släppte Pink Floyd ”The Dark Side of the Moon”?","1971","1973","1977"],
- ["Vad heter Europes sångare Joey Tempest egentligen i förnamn?","Joakim","Johan","Rolf"],
- ["Vem producerade Michael Jacksons album ”Thriller”?","Quincy Jones","Nile Rodgers","Prince"],
- ["Vilken musikvideo visades först när MTV startade 1981?","Thriller","Billie Jean","Video Killed the Radio Star"],
- ["Vilken av Beatles skrev ”Something”?","John Lennon","Paul McCartney","George Harrison"],
- ["Vad hette David Bowies alter ego 1972?","Major Tom","Ziggy Stardust","Aladdin Sane"],
- ["I vilken stad hölls Eurovision 1974, när ABBA vann?","Brighton","London","Luxemburg"],
- ["Vilket band bildade resten av Joy Division efter Ian Curtis död?","The Cure","New Order","Simple Minds"],
- ["Vem avslutade Woodstockfestivalen 1969?","The Who","Santana","Jimi Hendrix"],
- ["I vilken stad ligger Elvis Presleys hem Graceland?","Nashville","Memphis","Tupelo"],
- ["Vad heter U2-sångaren Bono egentligen?","Paul Hewson","David Evans","Adam Clayton"],
- ["Vilken Kiss-medlem var ”The Demon”?","Paul Stanley","Gene Simmons","Peter Criss"],
- ["I vilket band sjöng Joakim Thåström innan Imperiet?","Ebba Grön","Eldkvarn","KSMB"],
- ["Var hölls den amerikanska Live Aid-konserten 1985?","Madison Square Garden","Rose Bowl","JFK Stadium i Philadelphia"],
- ["Vad hette Prince kompband på ”Purple Rain”?","The Revolution","The Time","New Power Generation"],
- ["Vilket år splittrades Beatles officiellt?","1968","1970","1972"]
-];
+const TIPS = [["I vilket band spelade Benny Andersson innan ABBA?", "Hep Stars", "Hootenanny Singers", "Tages"], ["Vilken Queen-medlem skrev ”Another One Bites the Dust”?", "Freddie Mercury", "Brian May", "John Deacon"], ["Vem ersatte Bon Scott som sångare i AC/DC 1980?", "Brian Johnson", "Axl Rose", "Ronnie James Dio"], ["Var föddes Freddie Mercury?", "Indien", "Zanzibar", "Egypten"], ["Vilket år släppte Pink Floyd ”The Dark Side of the Moon”?", "1971", "1973", "1977"], ["Vad heter Europes sångare Joey Tempest egentligen i förnamn?", "Joakim", "Johan", "Rolf"], ["Vem producerade Michael Jacksons album ”Thriller”?", "Quincy Jones", "Nile Rodgers", "Prince"], ["Vilken musikvideo visades först när MTV startade 1981?", "Thriller", "Billie Jean", "Video Killed the Radio Star"], ["Vilken av Beatles skrev ”Something”?", "John Lennon", "Paul McCartney", "George Harrison"], ["Vad hette David Bowies alter ego 1972?", "Major Tom", "Ziggy Stardust", "Aladdin Sane"], ["I vilken stad hölls Eurovision 1974, när ABBA vann?", "Brighton", "London", "Luxemburg"], ["Vilket band bildade resten av Joy Division efter Ian Curtis död?", "The Cure", "New Order", "Simple Minds"], ["Vem avslutade Woodstockfestivalen 1969?", "The Who", "Santana", "Jimi Hendrix"], ["I vilken stad ligger Elvis Presleys hem Graceland?", "Nashville", "Memphis", "Tupelo"], ["Vad heter U2-sångaren Bono egentligen?", "Paul Hewson", "David Evans", "Adam Clayton"], ["Vilken Kiss-medlem var ”The Demon”?", "Paul Stanley", "Gene Simmons", "Peter Criss"], ["I vilket band sjöng Joakim Thåström innan Imperiet?", "Ebba Grön", "Eldkvarn", "KSMB"], ["Var hölls den amerikanska Live Aid-konserten 1985?", "Madison Square Garden", "Rose Bowl", "JFK Stadium i Philadelphia"], ["Vad hette Prince kompband på ”Purple Rain”?", "The Revolution", "The Time", "New Power Generation"], ["Vilket år splittrades Beatles officiellt?", "1968", "1970", "1972"]];
+const OPTS = [[["Dire Straits", "Eagles", "Electric Light Orchestra", "Fleetwood Mac", "The Police", "Status Quo", "Steely Dan", "Supertramp", "Thin Lizzy", "Toto"], ["Dreams", "Hold the Line", "Hotel California", "Lady Writer", "Money for Nothing", "Mr. Blue Sky", "Rockin' All Over the World", "Romeo and Juliet", "Sultans of Swing", "Walk of Life"]], [["The Animals", "The Beatles", "The Byrds", "Gerry and the Pacemakers", "Herman's Hermits", "The Hollies", "The Kinks", "The Monkees", "Small Faces", "The Who"], ["A Day in the Life", "Come Together", "Get Back", "Help!", "Hey Jude", "Lady Madonna", "Let It Be", "Penny Lane", "Something", "Yesterday"]], [["Docenterna", "Eva Dahlgren", "Freestyle", "Gyllene Tider", "Lasse Holm", "Magnus Uggla", "Noice", "Ratata", "Roxette", "Tomas Ledin"], ["(Kom så ska vi) Leva livet", "Det är över nu", "Flickorna på TV2", "Himmel No. 7", "Juni, juli, augusti", "Ljudet av ett annat hjärta", "När vi två blir en", "Snurra min jord", "Sommaren är kort", "Sommartider"]], [["Brian Eno", "David Bowie", "Elton John", "Iggy Pop", "Kraftwerk", "Lou Reed", "Roxy Music", "Simple Minds", "T. Rex", "Ultravox"], ["Ashes to Ashes", "Changes", "Heroes", "Let's Dance", "Life on Mars?", "Lust for Life", "The Passenger", "Rebel Rebel", "Space Oddity", "Starman"]], [["Billy Ocean", "George Michael", "The Jacksons", "Kool & the Gang", "Lionel Richie", "Michael Jackson", "Prince", "Rick James", "Stevie Wonder", "Whitney Houston"], ["Bad", "Beat It", "Billie Jean", "Don't Stop 'Til You Get Enough", "Human Nature", "Man in the Mirror", "Rock with You", "Smooth Criminal", "Thriller", "Wanna Be Startin' Somethin'"]], [["Alphaville", "Culture Club", "Duran Duran", "Eurythmics", "The Human League", "Pet Shop Boys", "Soft Cell", "Spandau Ballet", "Tears for Fears", "Yazoo"], ["Don't You Want Me", "Forever Young", "Here Comes the Rain Again", "Love Is a Stranger", "Mad World", "Only You", "Sweet Dreams (Are Made of This)", "Tainted Love", "There Must Be an Angel", "True"]], [["The Animals", "Cream", "The Kinks", "Manfred Mann", "The Rolling Stones", "Small Faces", "Them", "The Troggs", "The Who", "The Yardbirds"], ["(I Can't Get No) Satisfaction", "Brown Sugar", "Gloria", "Honky Tonk Women", "House of the Rising Sun", "Jumpin' Jack Flash", "My Generation", "Paint It Black", "Start Me Up", "You Really Got Me"]], [["ABBA", "Bay City Rollers", "Bee Gees", "Boney M", "Brotherhood of Man", "The Carpenters", "Hep Stars", "Mud", "Smokie", "Sweet"], ["Chiquitita", "Fernando", "Honey, Honey", "Knowing Me, Knowing You", "Mamma Mia", "Money, Money, Money", "Ring Ring", "SOS", "Take a Chance on Me", "Waterloo"]], [["Asia", "Boston", "Chicago", "Foreigner", "Journey", "Kansas", "REO Speedwagon", "Styx", "Survivor", "Toto"], ["Africa", "Carry On Wayward Son", "Don't Stop Believin'", "Eye of the Tiger", "Heat of the Moment", "Hold the Line", "I Won't Hold You Back", "Keep On Loving You", "Rosanna", "Waiting for a Girl Like You"]], [["Buzzcocks", "The Clash", "The Damned", "Elvis Costello", "The Jam", "Ramones", "Sex Pistols", "Siouxsie and the Banshees", "The Specials", "The Stranglers"], ["Anarchy in the U.K.", "Blitzkrieg Bop", "Ghost Town", "God Save the Queen", "Going Underground", "London Calling", "Rock the Casbah", "Should I Stay or Should I Go", "Train in Vain", "White Riot"]], [["Arja Saijonmaa", "Carola", "Chips", "Elisabeth Andreassen", "Herreys", "Kikki Danielsson", "Lasse Holm", "Lili & Susie", "Pernilla Wahlgren", "Tommy Körberg"], ["Dag efter dag", "Dansa i neon", "Det börjar verka kärlek, banne mej", "Diggiloo Diggiley", "E' de' det här du kallar kärlek?", "Främling", "Fångad av en stormvind", "Hallå hela pressen", "Mitt i ett äventyr", "Waterloo"]], [["Docenterna", "Freestyle", "Herreys", "Kikki Danielsson", "Lustans Lakejer", "Magnus Uggla", "Noice", "Ratata", "Tomas Ledin", "Trance Dance"], ["Bubblar", "Dansa i neon", "Diamanter", "Fantasi", "Främling", "Nära dig", "Rider omkring", "Telefon", "Vill ha dig", "Ögon som glittrar"]], [["The Animals", "Cream", "Creedence Clearwater Revival", "The Doors", "Janis Joplin", "Jefferson Airplane", "The Jimi Hendrix Experience", "Pink Floyd", "Steppenwolf", "The Velvet Underground"], ["Born to Be Wild", "Break On Through", "Hello, I Love You", "Light My Fire", "People Are Strange", "Purple Haze", "Riders on the Storm", "Roadhouse Blues", "Somebody to Love", "White Rabbit"]], [["Annie Lennox", "Blondie", "Bonnie Tyler", "Cyndi Lauper", "Kate Bush", "Kim Wilde", "Olivia Newton-John", "Pat Benatar", "Sinéad O'Connor", "Stevie Nicks"], ["Babooshka", "Call Me", "Heart of Glass", "Hit Me with Your Best Shot", "Kids in America", "The Man with the Child in His Eyes", "Running Up That Hill", "Total Eclipse of the Heart", "Wuthering Heights", "Xanadu"]], [["Billy Joel", "Bob Seger", "Bon Jovi", "Bruce Springsteen", "Bryan Adams", "Foreigner", "Huey Lewis and the News", "John Mellencamp", "Meat Loaf", "Tom Petty"], ["Born in the U.S.A.", "Born to Run", "Dancing in the Dark", "Free Fallin'", "Glory Days", "Hungry Heart", "I'm on Fire", "Jack & Diane", "The River", "Summer of '69"]], [["Bon Jovi", "Def Leppard", "Europe", "Journey", "Scorpions", "Survivor", "Toto", "Treat", "Van Halen", "Whitesnake"], ["Carrie", "Don't Stop Believin'", "Eye of the Tiger", "The Final Countdown", "Here I Go Again", "Jump", "Livin' on a Prayer", "Pour Some Sugar on Me", "Rock the Night", "Wind of Change"]], [["The Association", "The Beach Boys", "The Byrds", "The Four Seasons", "The Hollies", "Jan and Dean", "The Lovin' Spoonful", "The Mamas & the Papas", "The Monkees", "The Turtles"], ["California Girls", "Daydream Believer", "Fun, Fun, Fun", "God Only Knows", "Good Vibrations", "Happy Together", "Help Me, Rhonda", "I Get Around", "Surfin' U.S.A.", "Wouldn't It Be Nice"]], [["The B-52's", "Blondie", "The Cars", "Devo", "Gang of Four", "R.E.M.", "Talking Heads", "Television", "Tom Tom Club", "XTC"], ["Burning Down the House", "Genius of Love", "Just What I Needed", "Making Plans for Nigel", "Once in a Lifetime", "Psycho Killer", "Road to Nowhere", "Rock Lobster", "This Must Be the Place", "Whip It"]], [["Bee Gees", "Boney M", "Chic", "Donna Summer", "Earth, Wind & Fire", "Gloria Gaynor", "KC and the Sunshine Band", "Sister Sledge", "The Trammps", "Village People"], ["Disco Inferno", "How Deep Is Your Love", "I Will Survive", "Le Freak", "More Than a Woman", "Night Fever", "Stayin' Alive", "Tragedy", "Y.M.C.A.", "You Should Be Dancing"]], [["Anni-Frid Lyngstad", "Björn Skifs", "Harpo", "Hasse Andersson", "Jerry Williams", "Lasse Berghagen", "Lasse Holm", "Pugh Rogefeldt", "Ted Gärdestad", "Tomas Ledin"], ["Dinga linga Lena", "Himlen är oskyldigt blå", "Hooked on a Feeling", "Jag vill ha en egen måne", "Kaliforniens guld", "Moviestar", "Oh, vilken härlig da'", "Sol, vind och vatten", "Sommaren är kort", "Teddybjörnen Fredriksson"]], [["Bananarama", "Belinda Carlisle", "Cyndi Lauper", "Debbie Gibson", "Kim Wilde", "Madonna", "Paula Abdul", "Sheena Easton", "Tina Turner", "Whitney Houston"], ["Girls Just Want to Have Fun", "Holiday", "Into the Groove", "La Isla Bonita", "Like a Prayer", "Like a Virgin", "Lucky Star", "Material Girl", "Papa Don't Preach", "Time After Time"]], [["A-ha", "Depeche Mode", "Duran Duran", "Erasure", "The Human League", "New Order", "OMD", "Soft Cell", "Ultravox", "Visage"], ["A Little Respect", "Blue Monday", "Don't Go", "Enjoy the Silence", "Enola Gay", "Fade to Grey", "Just Can't Get Enough", "People Are People", "Personal Jesus", "Vienna"]], [["Bob Dylan", "The Byrds", "Cat Stevens", "Crosby, Stills & Nash", "The Everly Brothers", "Joni Mitchell", "The Lovin' Spoonful", "The Mamas & the Papas", "Peter, Paul and Mary", "Simon & Garfunkel"], ["Blowin' in the Wind", "The Boxer", "Bridge over Troubled Water", "California Dreamin'", "Cecilia", "Homeward Bound", "Mr. Tambourine Man", "Mrs. Robinson", "Scarborough Fair", "The Sound of Silence"]], [["The Cure", "The Jam", "Joe Jackson", "Madness", "Men at Work", "The Police", "The Pretenders", "Simple Minds", "U2", "UB40"], ["Can't Stand Losing You", "Don't Stand So Close to Me", "Down Under", "Every Breath You Take", "Message in a Bottle", "Our House", "Red Red Wine", "Roxanne", "Sunday Bloody Sunday", "Walking on the Moon"]], [["America", "Boston", "Crosby, Stills & Nash", "The Doobie Brothers", "Eagles", "Fleetwood Mac", "Heart", "Linda Ronstadt", "Steely Dan", "Supertramp"], ["The Chain", "Don't Stop", "Dreams", "Everywhere", "Go Your Own Way", "Hotel California", "Landslide", "Little Lies", "More Than a Feeling", "Rhiannon"]], [["Agnetha Fältskog", "Carola", "Eva Dahlgren", "Kikki Danielsson", "Lili & Susie", "Lisa Nilsson", "Marie Fredriksson", "Pernilla Wahlgren", "Sanne Salomonsen", "Tone Norum"], ["Dansa i neon", "Den bästa dagen", "Främling", "Fångad av en stormvind", "Himlen är oskyldigt blå", "Kom och håll om mig", "Mitt i ett äventyr", "Sommaren är kort", "Vem tänder stjärnorna", "Ängeln i rummet"]], [["AC/DC", "Aerosmith", "Alice Cooper", "Cheap Trick", "Def Leppard", "Kiss", "Mötley Crüe", "Ted Nugent", "Twisted Sister", "Van Halen"], ["Beth", "Crazy Crazy Nights", "Detroit Rock City", "Dream On", "Heaven's on Fire", "I Was Made for Lovin' You", "Lick It Up", "Rock and Roll All Nite", "School's Out", "Shout It Out Loud"]], [["Agnetha Fältskog", "Bananarama", "The Bangles", "Belinda Carlisle", "Eva Dahlgren", "Heart", "Kim Wilde", "Ratata", "Roxette", "Tone Norum"], ["Alone", "Dangerous", "Dressed for Success", "Heaven Is a Place on Earth", "It Must Have Been Love", "Joyride", "Listen to Your Heart", "The Look", "Venus", "Walk Like an Egyptian"]], [["ABBA", "Baccara", "Bee Gees", "Boney M", "Bonnie Tyler", "Brotherhood of Man", "The Carpenters", "Gilla", "Hep Stars", "Smokie"], ["Dancing Queen", "Fernando", "Gimme! Gimme! Gimme!", "Knowing Me, Knowing You", "Mamma Mia", "Super Trouper", "Take a Chance on Me", "Voulez-Vous", "Waterloo", "The Winner Takes It All"]], [["AC/DC", "Aerosmith", "Deep Purple", "Electric Light Orchestra", "Kiss", "Led Zeppelin", "Queen", "Rainbow", "Status Quo", "Van Halen"], ["Another One Bites the Dust", "Bohemian Rhapsody", "Crazy Little Thing Called Love", "Don't Stop Me Now", "Highway to Hell", "I Want to Break Free", "Killer Queen", "Radio Ga Ga", "Under Pressure", "We Will Rock You"]]];
+const N = OPTS.length;
 const SIGNS = ["1","X","2"];
-const BLOB = "IWszLikpa31nAnh4ZWt5eHtla3l4eGVreXgRZWt5eBFla3l4e2VreXh4ZWt5eHtla3l4e2VreXgRZWt5eHhla3l4EWVreXh7ZWt5eBFla3l4eGVreXgRZWt5eHhla3l4e2VreXh4ZWt5eBFlGnV6azMuPHhzZ3ZgbHtrZ3spJikgKnhzZxwCeA0uNTx6GjM1ODM9NGV1emsUMjUuKCk0eTUvZxQuMycgZXV6eH5wYQdlZxx7HTArKzw0LGcTMD4sNWV1emsJhP0oaTEueS4/hOJ5OCUuNXk/J2VreWtwf3cEdmkcZR07Py4jeRgmMC48eGVnZRE/OygiKnhlZ3ZgbX4aa3kBawIyKyM9LyowOTpla3l4GjAiPC5pAzU8OyQ0Z3EbOyJnFDstImc2PGkTLzApYGVreWtwf3QEdmkcZRgYCwZldXprFAgKeGVndmBtfBpreQFrEy88egorJioya2tnexYmKSM2NGkEJjU2ICkge3Zpdn5uYxRrZwJ4DzUiPCk9Pis8eGVnZQ8zJStnMTtpIy4+eGVndmBieBpreQFrDCYtP2kFMioya2tnew08My88KCApIHkSLC4gMS46ZWt5a3BwfwR2aRxlHC87KDc8eGVnZQ0yLGcBMDQoK2caNTwpMz01PilldXp4fn9vB2VnHHsOKCssMDQuZw88Oy00ZXV6awgpOj9pLil5O2kLLj8/PS4qPHhlZ3ZgYnkaa3kBaxMiPXoOhOMrPiw0Mzg+a2tnewkmK2t5LCApI3k1Ki9nLzs9MyI3eGVndmBtexpreQFrAyIpPyovInkXJiMie3ZpZQ0sKT1nBDg0bjNnHj89ZwI3NTwgL3t2aXZ+YWsUa2cCeB0vInkKJisuOj9ra2d7Fyw0NDg9LGcuN3ooZwU2Lj0rInt2aXZ+bmMUa2cCeBsoPzwuPSJldXprEy88egUoKDJ4ZWd2YGJwGmt5AWsWMjw/J2VreXgIKSgtMiw1ZxY0LGcFMC4sNGctMixnAywpPWVreWtwf3cEBzQ=";
-const OPTS = [[["Dire Straits", "Eagles", "Electric Light Orchestra", "Fleetwood Mac", "The Police", "Status Quo", "Steely Dan", "Supertramp", "Thin Lizzy", "Toto"], ["Dreams", "Hold the Line", "Hotel California", "Lady Writer", "Money for Nothing", "Mr. Blue Sky", "Rockin' All Over the World", "Romeo and Juliet", "Sultans of Swing", "Walk of Life"]], [["Docenterna", "Eva Dahlgren", "Freestyle", "Gyllene Tider", "Lasse Holm", "Magnus Uggla", "Noice", "Ratata", "Roxette", "Tomas Ledin"], ["(Kom så ska vi) Leva livet", "Det är över nu", "Flickorna på TV2", "Himmel No. 7", "Juni, juli, augusti", "Ljudet av ett annat hjärta", "När vi två blir en", "Snurra min jord", "Sommaren är kort", "Sommartider"]], [["Brian Eno", "David Bowie", "Elton John", "Iggy Pop", "Kraftwerk", "Lou Reed", "Roxy Music", "Simple Minds", "T. Rex", "Ultravox"], ["Ashes to Ashes", "Changes", "Heroes", "Let's Dance", "Life on Mars?", "Lust for Life", "The Passenger", "Rebel Rebel", "Space Oddity", "Starman"]], [["Alphaville", "Culture Club", "Duran Duran", "Eurythmics", "The Human League", "Pet Shop Boys", "Soft Cell", "Spandau Ballet", "Tears for Fears", "Yazoo"], ["Don't You Want Me", "Forever Young", "Here Comes the Rain Again", "Love Is a Stranger", "Mad World", "Only You", "Sweet Dreams (Are Made of This)", "Tainted Love", "There Must Be an Angel", "True"]], [["ABBA", "Bay City Rollers", "Bee Gees", "Boney M", "Brotherhood of Man", "The Carpenters", "Hep Stars", "Mud", "Smokie", "Sweet"], ["Dancing Queen", "Fernando", "Honey, Honey", "Knowing Me, Knowing You", "Mamma Mia", "Money, Money, Money", "Ring Ring", "SOS", "Take a Chance on Me", "Waterloo"]], [["Buzzcocks", "The Clash", "The Damned", "Elvis Costello", "The Jam", "Ramones", "Sex Pistols", "Siouxsie and the Banshees", "The Specials", "The Stranglers"], ["Anarchy in the U.K.", "Blitzkrieg Bop", "Ghost Town", "God Save the Queen", "Going Underground", "London Calling", "Rock the Casbah", "Should I Stay or Should I Go", "Train in Vain", "White Riot"]], [["Docenterna", "Freestyle", "Herreys", "Kikki Danielsson", "Lustans Lakejer", "Magnus Uggla", "Noice", "Ratata", "Tomas Ledin", "Trance Dance"], ["Bubblar", "Diamanter", "Diggi-Loo Diggi-Ley", "Fantasi", "Främling", "Nära dig", "Rider omkring", "Telefon", "Vill ha dig", "Ögon som glittrar"]], [["Annie Lennox", "Blondie", "Bonnie Tyler", "Cyndi Lauper", "Kate Bush", "Kim Wilde", "Olivia Newton-John", "Pat Benatar", "Sinéad O'Connor", "Stevie Nicks"], ["Babooshka", "Call Me", "Heart of Glass", "Hit Me with Your Best Shot", "Kids in America", "The Man with the Child in His Eyes", "Running Up That Hill", "Total Eclipse of the Heart", "Wuthering Heights", "Xanadu"]], [["Bon Jovi", "Def Leppard", "Europe", "Journey", "Scorpions", "Survivor", "Toto", "Treat", "Van Halen", "Whitesnake"], ["Carrie", "Don't Stop Believin'", "Eye of the Tiger", "The Final Countdown", "Here I Go Again", "Jump", "Livin' on a Prayer", "Pour Some Sugar on Me", "Rock the Night", "Wind of Change"]], [["The B-52's", "Blondie", "The Cars", "Devo", "Gang of Four", "R.E.M.", "Talking Heads", "Television", "Tom Tom Club", "XTC"], ["Burning Down the House", "Genius of Love", "Just What I Needed", "Making Plans for Nigel", "Once in a Lifetime", "Psycho Killer", "Road to Nowhere", "Rock Lobster", "This Must Be the Place", "Whip It"]], [["Anni-Frid Lyngstad", "Björn Skifs", "Harpo", "Hasse Andersson", "Jerry Williams", "Lasse Berghagen", "Lasse Holm", "Pugh Rogefeldt", "Ted Gärdestad", "Tomas Ledin"], ["Dinga linga Lena", "Himlen är oskyldigt blå", "Hooked on a Feeling", "Jag vill ha en egen måne", "Kaliforniens guld", "Moviestar", "Oh, vilken härlig da'", "Sol, vind och vatten", "Sommaren är kort", "Teddybjörnen Fredriksson"]], [["A-ha", "Depeche Mode", "Duran Duran", "Erasure", "The Human League", "New Order", "OMD", "Soft Cell", "Ultravox", "Visage"], ["A Little Respect", "Blue Monday", "Enjoy the Silence", "Enola Gay", "Fade to Grey", "Just Can't Get Enough", "People Are People", "Personal Jesus", "Take On Me", "Vienna"]], [["The Cure", "The Jam", "Joe Jackson", "Madness", "Men at Work", "The Police", "The Pretenders", "Simple Minds", "U2", "UB40"], ["Can't Stand Losing You", "Don't Stand So Close to Me", "Down Under", "Every Breath You Take", "Message in a Bottle", "Our House", "Red Red Wine", "Roxanne", "Sunday Bloody Sunday", "Walking on the Moon"]], [["Agnetha Fältskog", "Bananarama", "The Bangles", "Belinda Carlisle", "Eva Dahlgren", "Heart", "Kim Wilde", "Ratata", "Roxette", "Tone Norum"], ["Alone", "Dangerous", "Dressed for Success", "Heaven Is a Place on Earth", "It Must Have Been Love", "Joyride", "Listen to Your Heart", "The Look", "Venus", "Walk Like an Egyptian"]], [["AC/DC", "Aerosmith", "Deep Purple", "Electric Light Orchestra", "Kiss", "Led Zeppelin", "Queen", "Rainbow", "Status Quo", "Van Halen"], ["Another One Bites the Dust", "Bohemian Rhapsody", "Crazy Little Thing Called Love", "Don't Stop Me Now", "Highway to Hell", "I Want to Break Free", "Killer Queen", "Radio Ga Ga", "Under Pressure", "We Will Rock You"]]];
-const KEY = "mq-svar-v2";
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let st = {team:"", tips:Array(20).fill(""), tie:"", songs:Array.from({length:15},()=>["","",""]), code:"", over:{}};
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.tips) st = Object.assign(st, s); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let pid = null;
+try { pid = localStorage.getItem("mq-pid"); if (!pid) { pid = "p" + Math.random().toString(36).slice(2, 10); localStorage.setItem("mq-pid", pid); } } catch (e) { pid = "p" + Math.random().toString(36).slice(2, 10); }
 
-$("tips").innerHTML = Q.map((q, i) =>
-  "<div class='q'><p>" + (i+1) + ". " + esc(q[0]) + "</p><div class='opts' data-i='" + i + "'>" +
-  SIGNS.map((s, j) => "<button type='button' data-s='" + s + "'><b>" + s + "</b>" + esc(q[j+1]) + "</button>").join("") +
-  "</div></div>").join("");
-const sel = (id, i, k, list) => "<select id='" + id + "' data-i='" + i + "' data-k='" + k + "'><option value=''>– välj –</option>" + list.map(o => "<option>" + esc(o) + "</option>").join("") + "</select>";
-$("songs").innerHTML = OPTS.map((o, i) =>
-  "<div class='song'><div class='n'>Låt " + (i+1) + "</div>" +
-  "<div><label for='a" + i + "'>Artist</label>" + sel("a" + i, i, 0, o[0]) + "</div>" +
-  "<div><label for='t" + i + "'>Titel</label>" + sel("t" + i, i, 1, o[1]) + "</div>" +
-  "<div class='yr'><label for='y" + i + "'>År</label><input id='y" + i + "' data-i='" + i + "' data-k='2' inputmode='numeric' autocomplete='off'></div></div>").join("");
+firebase.initializeApp({"projectId":"musikquiz-claesson","databaseURL":"https://musikquiz-claesson-default-rtdb.europe-west1.firebasedatabase.app"});
+const db = firebase.database();
+const me = db.ref("quiz/players/" + pid);
+let state = { phase: "lobby", song: 0 }, mine = {}, board = [];
 
-function paintTips(){
-  document.querySelectorAll(".opts").forEach(o => {
-    const i = +o.dataset.i;
-    o.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === st.tips[i]));
-  });
-}
-$("team").value = st.team; $("tie").value = st.tie; $("code").value = st.code;
-st.songs.forEach((r, i) => r.forEach((v, k) => { $(["a","t","y"][k] + i).value = v; }));
-paintTips();
+$("tips").innerHTML = TIPS.map((q, i) =>
+  "<div class='card q'><p>" + (i+1) + ". " + esc(q[0]) + "</p><div class='opts' data-i='" + i + "'>" +
+  SIGNS.map((s, j) => "<button type='button' data-s='" + s + "'><b>" + s + "</b>" + esc(q[j+1]) + "</button>").join("") + "</div></div>").join("");
 
+function flash(){ const s = $("saveok"); if (s) { s.textContent = "Sparat ✓"; clearTimeout(flash.t); flash.t = setTimeout(() => { s.textContent = ""; }, 1500); } }
+const put = (path, v) => me.child(path).set(v).then(flash).catch(e => { $("err").textContent = "Kunde inte spara: " + e.message; });
+
+$("joinbtn").addEventListener("click", () => {
+  const n = $("name").value.trim(); if (!n) { $("name").focus(); return; }
+  me.update({ name: n, joined: firebase.database.ServerValue.TIMESTAMP });
+});
 $("tips").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button"); if (!b || state.phase !== "tips") return;
   const i = +b.closest(".opts").dataset.i;
-  st.tips[i] = st.tips[i] === b.dataset.s ? "" : b.dataset.s; save(); paintTips();
+  const cur = (mine.tips || {})[i];
+  put("tips/" + i, cur === b.dataset.s ? null : b.dataset.s);
 });
-$("songs").addEventListener("change", e => { const t = e.target; st.songs[+t.dataset.i][+t.dataset.k] = t.value; save(); });
-$("songs").addEventListener("input", e => { const t = e.target; st.songs[+t.dataset.i][+t.dataset.k] = t.value; save(); });
-$("team").addEventListener("input", e => { st.team = e.target.value; save(); });
-$("tie").addEventListener("input", e => { st.tie = e.target.value; save(); });
-$("code").addEventListener("input", e => { st.code = e.target.value; save(); });
+$("tie").addEventListener("change", e => { if (state.phase === "tips") put("tie", e.target.value.trim() || null); });
 
-function decode(code){
-  const k = new TextEncoder().encode(code.trim().toUpperCase());
-  if (!k.length) return null;
-  const raw = Uint8Array.from(atob(BLOB), c => c.charCodeAt(0));
-  const out = raw.map((b, i) => b ^ k[i % k.length]);
-  try { return JSON.parse(new TextDecoder().decode(out)); } catch (e) { return null; }
+function sel(k, i, list, val, dis){
+  return "<select data-k='" + k + "' " + (dis ? "disabled" : "") + "><option value=''>– välj –</option>" +
+    list.map(o => "<option" + (o === val ? " selected" : "") + ">" + esc(o) + "</option>").join("") + "</select>";
 }
-const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "");
-function lev(a, b){
-  const d = Array.from({length:a.length+1}, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
-    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
-  return d[a.length][b.length];
+function renderCur(){
+  const i = state.song, a = ((mine.songs || {})[i]) || {};
+  $("cur").innerHTML = "<div class='big'>Låt " + (i+1) + " <span style='font-size:28px;color:var(--dim)'>av " + N + "</span></div>" +
+    "<label>Artist</label>" + sel("a", i, OPTS[i][0], a.a, false) +
+    "<label>Titel</label>" + sel("t", i, OPTS[i][1], a.t, false) +
+    "<label>År</label><input data-k='y' inputmode='numeric' maxlength='4' placeholder='t.ex. 1979' value='" + esc(a.y) + "'>" +
+    "<div class='saved' id='saveok'></div>";
 }
-function match(ans, keys){
-  const a = norm(ans); if (!a) return false;
-  return keys.split("|").some(k => { const n = norm(k); return a === n || lev(a, n) <= Math.max(1, Math.floor(n.length * 0.2)); });
+$("cur").addEventListener("change", e => {
+  const k = e.target.dataset.k; if (!k || state.phase !== "music") return;
+  put("songs/" + state.song + "/" + k, e.target.value.trim() || null);
+});
+function renderOld(){
+  const upto = state.phase === "done" ? N : state.song;
+  const rows = [];
+  for (let i = upto - 1; i >= 0; i--) {
+    const a = ((mine.songs || {})[i]) || {};
+    rows.push("<div class='old'>Låt " + (i+1) + ": " + esc(a.a || "–") + " · " + esc(a.t || "–") + " · " + esc(a.y || "–") + " 🔒</div>");
+  }
+  $("old").innerHTML = rows.join("") || "<p class='dim'>Inga låsta låtar än.</p>";
+}
+function renderTips(){
+  const open = state.phase === "tips", t = mine.tips || {};
+  document.querySelectorAll("#tips .opts").forEach(o => {
+    const i = +o.dataset.i;
+    o.querySelectorAll("button").forEach(b => { b.classList.toggle("on", t[i] === b.dataset.s); b.disabled = !open; });
+  });
+  if (document.activeElement !== $("tie")) $("tie").value = mine.tie || "";
+  $("tie").disabled = !open;
+  $("tipsnote").textContent = open ? "Tryck på 1, X eller 2. Svaren sparas direkt." : "Tipsrundan är låst. 🔒";
+}
+function renderBoard(){
+  $("boardsec").hidden = !board.length;
+  $("board").innerHTML = board.map((r, k) =>
+    "<li class='" + (r.id === pid ? "me" : "") + "'><span class='pos'>" + (k+1) + "</span><span>" + esc(r.n) + "</span><span class='pts'>" + r.s + "</span></li>").join("");
+}
+function render(){
+  const joined = !!mine.name;
+  $("join").hidden = joined;
+  $("hello").textContent = joined ? "Du spelar som " + mine.name : "60-, 70- och 80-tal";
+  const p = state.phase;
+  $("lobby").hidden = !(joined && p === "lobby");
+  $("tipssec").hidden = !(joined && (p === "tips" || p === "music" || p === "done"));
+  $("musicsec").hidden = !(joined && (p === "music" || p === "done"));
+  $("cur").hidden = p !== "music";
+  const st = $("status"); st.classList.toggle("wait", p !== "tips" && p !== "music");
+  st.textContent = !joined ? "Skriv ditt namn för att vara med"
+    : p === "lobby" ? "Väntar på start …"
+    : p === "tips" ? "Tipsrundan pågår – svara på alla 20 frågor"
+    : p === "music" ? "Låt " + (state.song + 1) + " av " + N + " spelas nu"
+    : "Quizet är slut – se slutställningen!";
+  renderTips(); renderBoard();
+  if (p === "music") { if (renderCur.at !== state.song || !$("cur").innerHTML) { renderCur(); renderCur.at = state.song; } }
+  if (p === "music" || p === "done") renderOld();
+  $("boardnote").textContent = p === "done" ? "Slutställning. Vid lika poäng avgör utslagsfrågan." : "Uppdateras efter varje låst låt.";
 }
 
-let F = null;
-function grade(){
-  let tips = 0;
-  F.tips.forEach((r, i) => { if (st.tips[i] === r) tips++; });
-  let mus = 0;
-  const rows = F.songs.map((s, i) => {
-    const [a, t, y] = st.songs[i];
-    const auto = [match(a, s[0]), match(t, s[1]), /^\d{4}$/.test(String(y).trim()) && Math.abs(+y - s[2]) <= 2];
-    const pts = auto.map((v, k) => (i + "-" + k) in st.over ? st.over[i + "-" + k] : v);
-    mus += pts.filter(Boolean).length;
-    return { i, s, a, t, y, pts };
-  });
-  return { tips, mus, rows };
-}
-function show(){
-  const g = grade();
-  document.querySelectorAll(".opts").forEach(o => {
-    const r = F.tips[+o.dataset.i];
-    o.querySelectorAll("button").forEach(b => b.classList.toggle("right", b.dataset.s === r));
-  });
-  $("result").innerHTML =
-    "<div class='score'>" + (g.tips + g.mus) + " / 65<small>" + esc(st.team || "Ditt lag") + " · tipsrunda " + g.tips + "/20 · musikrunda " + g.mus + "/45 · utslagsfråga: " + esc(st.tie || "–") + " (rätt: " + F.tie + ")</small></div>" +
-    "<p class='fix'>Rätt svar i tipsrundan är markerade med grönt ovan. Tryck på en poäng om du behöver ändra den.</p>" +
-    g.rows.map(r =>
-      "<div class='q'><p>Låt " + (r.i+1) + ": " + esc(r.a || "–") + " · " + esc(r.t || "–") + " · " + esc(r.y || "–") + "</p>" +
-      ["Artist","Titel","År"].map((l, k) => "<button type='button' class='pt" + (r.pts[k] ? " y" : "") + "' data-p='" + r.i + "-" + k + "'>" + (r.pts[k] ? "✓ " : "✗ ") + l + "</button>").join("") +
-      "<div class='corr'>Rätt: " + esc(r.s[0].split("|")[0]) + " – " + esc(r.s[1].split("|").pop()) + " (" + r.s[2] + ")</div></div>").join("");
-}
-$("result").addEventListener("click", e => {
-  const b = e.target.closest(".pt"); if (!b || !F) return;
-  const id = b.dataset.p, g = grade(), [i, k] = id.split("-").map(Number);
-  st.over[id] = !g.rows[i].pts[k]; save(); show();
-});
-$("check").addEventListener("click", () => {
-  F = decode(st.code);
-  if (!F || !F.tips) { $("msg").textContent = "Fel kod. Kolla med quizledaren."; $("result").innerHTML = ""; return; }
-  $("msg").textContent = ""; show();
-  $("result").scrollIntoView({behavior:"smooth"});
-});
-if (st.code) { const f = decode(st.code); if (f && f.tips) { F = f; show(); } }
+db.ref("quiz/state").on("value", s => { const prev = state.song; state = Object.assign({ phase: "lobby", song: 0 }, s.val() || {}); if (prev !== state.song) renderCur.at = -1; render(); if (state.phase === "music" && prev !== state.song) window.scrollTo({ top: 0, behavior: "smooth" }); });
+me.on("value", s => { mine = s.val() || {}; const keep = renderCur.at; render(); });
+db.ref("quiz/board").on("value", s => { board = s.val() || []; renderBoard(); });
+db.ref(".info/connected").on("value", s => { if (!s.val()) { $("status").textContent = "Ansluter …"; $("status").classList.add("wait"); } else render(); });
 }
 </script>
 </body>
