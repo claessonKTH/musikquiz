@@ -67,6 +67,7 @@ ol.f{padding-left:22px;margin:8px 0 0}
       </div>
       <p class="dim" style="font-size:13px;margin:6px 0 0">Syns titeln, eller går det inte att trycka på ▶? <a href="#" id="toggle" style="color:var(--dim)">Visa hela spelaren</a></p>
       <div class="timer" id="timer"></div>
+      <button id="again" style="margin-top:10px">↺ Spela om från början</button>
       <div class="row"><button id="tbtn">Starta 30 s</button><button id="show">Visa svaret</button></div>
       <div class="ans" id="ans" hidden></div>
     </div>
@@ -181,6 +182,11 @@ $("next").addEventListener("click", () => {
     : p === "music" ? (state.song < N - 1 ? { phase: "music", song: state.song + 1 } : { phase: "done", song: N - 1 })
     : state;
   db.ref("quiz/state").set(ns);
+});
+$("again").addEventListener("click", () => {
+  const s = SONGS[state.song]; $("sp").src = "about:blank";
+  setTimeout(() => { $("sp").src = "https://open.spotify.com/embed/track/" + s[3] + "?utm_source=generator&theme=0&t=" + Date.now(); }, 50);
+  stopTimer(); $("again").textContent = "Laddar … tryck ▶ igen"; setTimeout(() => { $("again").textContent = "↺ Spela om från början"; }, 2500);
 });
 $("show").addEventListener("click", () => { const h = $("ans").hidden = !$("ans").hidden; $("show").textContent = h ? "Visa svaret" : "Dölj svaret"; });
 $("toggle").addEventListener("click", e => { e.preventDefault(); const off = $("cover").classList.toggle("off"); $("toggle").textContent = off ? "Dölj titeln igen" : "Visa hela spelaren"; });
