@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musikquiz – svara här</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--card:#221a35;--line:#3a2e55;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:600px;margin:0 auto;padding:20px 16px 60px}
+h1{font:400 46px/1 "Bebas Neue",Impact,sans-serif;margin:0}
+h2{font:400 32px/1.1 "Bebas Neue",Impact,sans-serif;margin:34px 0 6px;color:var(--acc)}
+.sub{color:var(--dim);margin:4px 0 16px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.q{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;gap:10px;align-items:center;text-align:left;font:15px Inter,system-ui,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opts button.on{border-color:var(--acc);background:#3b1d3a}
+.opts button.on b{background:var(--acc)}
+.opts button.right{border-color:var(--ok)}
+.opts button.right b{background:var(--ok);color:#000}
+.song{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;align-items:end}
+.song .n{grid-column:1/-1;font:400 24px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc)}
+.song label{margin:0 0 2px;font-size:13px;color:var(--dim)}
+.song input{padding:10px}
+@media(max-width:420px){.song{grid-template-columns:1fr 1fr}.song .yr{grid-column:1/-1}}
+.go{font:600 18px Inter,system-ui,sans-serif;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--acc);color:#fff;margin-top:10px;cursor:pointer}
+.msg{color:var(--bad);min-height:24px;margin:8px 0 0}
+.score{font:400 72px/1 "Bebas Neue",Impact,sans-serif;text-align:center;margin:20px 0 0}
+.score small{display:block;font:14px Inter,system-ui,sans-serif;color:var(--dim)}
+.fix{font-size:13px;color:var(--dim)}
+.pt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;font:600 14px Inter,system-ui,sans-serif;background:transparent;color:var(--bad);cursor:pointer;min-height:36px}
+.pt.y{color:var(--ok);border-color:var(--ok)}
+.corr{color:var(--dim);font-size:14px;margin-top:6px}
+.saved{color:var(--dim);font-size:13px;text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Musikquiz</h1>
+  <p class="sub">60-, 70- och 80-tal · svara på din egen telefon. Svaren sparas i telefonen, även om du stänger sidan.</p>
+
+  <label for="team">Ditt namn eller lagnamn</label>
+  <input id="team" autocomplete="off" placeholder="t.ex. Glamrockarna">
+
+  <h2>Del 1: Tipsrunda</h2>
+  <p class="sub">Tryck på 1, X eller 2. Ett rätt svar ger 1 poäng.</p>
+  <div id="tips"></div>
+
+  <h2>Utslagsfråga</h2>
+  <label for="tie">Vilket år bildades The Rolling Stones?</label>
+  <input id="tie" inputmode="numeric" placeholder="År">
+
+  <h2>Del 2: Musikrunda</h2>
+  <p class="sub">Quizledaren spelar 15 låtar. Skriv artist, titel och år. Det ger 1 poäng var för artist och titel, och 1 bonuspoäng om året stämmer inom ±2 år.</p>
+  <div id="songs"></div>
+
+  <h2>Rättning</h2>
+  <p class="sub">När alla är klara visar quizledaren en rättningskod.</p>
+  <label for="code">Rättningskod</label>
+  <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Koden från quizledaren">
+  <button class="go" id="check">Rätta mina svar</button>
+  <p class="msg" id="msg"></p>
+  <div id="result"></div>
+  <p class="saved">Byter du telefon försvinner svaren. Svara därför på samma telefon hela tiden.</p>
+</main>
+
+<script>
+{
+const Q = [
+ ["I vilket band spelade Benny Andersson innan ABBA?","Hep Stars","Hootenanny Singers","Tages"],
+ ["Vilken Queen-medlem skrev ”Another One Bites the Dust”?","Freddie Mercury","Brian May","John Deacon"],
+ ["Vem ersatte Bon Scott som sångare i AC/DC 1980?","Brian Johnson","Axl Rose","Ronnie James Dio"],
+ ["Var föddes Freddie Mercury?","Indien","Zanzibar","Egypten"],
+ ["Vilket år släppte Pink Floyd ”The Dark Side of the Moon”?","1971","1973","1977"],
+ ["Vad heter Europes sångare Joey Tempest egentligen i förnamn?","Joakim","Johan","Rolf"],
+ ["Vem producerade Michael Jacksons album ”Thriller”?","Quincy Jones","Nile Rodgers","Prince"],
+ ["Vilken musikvideo visades först när MTV startade 1981?","Thriller","Billie Jean","Video Killed the Radio Star"],
+ ["Vilken av Beatles skrev ”Something”?","John Lennon","Paul McCartney","George Harrison"],
+ ["Vad hette David Bowies alter ego 1972?","Major Tom","Ziggy Stardust","Aladdin Sane"],
+ ["I vilken stad hölls Eurovision 1974, när ABBA vann?","Brighton","London","Luxemburg"],
+ ["Vilket band bildade resten av Joy Division efter Ian Curtis död?","The Cure","New Order","Simple Minds"],
+ ["Vem avslutade Woodstockfestivalen 1969?","The Who","Santana","Jimi Hendrix"],
+ ["I vilken stad ligger Elvis Presleys hem Graceland?","Nashville","Memphis","Tupelo"],
+ ["Vad heter U2-sångaren Bono egentligen?","Paul Hewson","David Evans","Adam Clayton"],
+ ["Vilken Kiss-medlem var ”The Demon”?","Paul Stanley","Gene Simmons","Peter Criss"],
+ ["I vilket band sjöng Joakim Thåström innan Imperiet?","Ebba Grön","Eldkvarn","KSMB"],
+ ["Var hölls den amerikanska Live Aid-konserten 1985?","Madison Square Garden","Rose Bowl","JFK Stadium i Philadelphia"],
+ ["Vad hette Prince kompband på ”Purple Rain”?","The Revolution","The Time","New Power Generation"],
+ ["Vilket år splittrades Beatles officiellt?","1968","1970","1972"]
+];
+const SIGNS = ["1","X","2"];
+const BLOB = "IWszLikpa31nAnh4ZWt5eHtla3l4eGVreXgRZWt5eBFla3l4e2VreXh4ZWt5eHtla3l4e2VreXgRZWt5eHhla3l4EWVreXh7ZWt5eBFla3l4eGVreXgRZWt5eHhla3l4e2VreXh4ZWt5eBFlGnV6azMuPHhzZ3ZgbHtrZ3spJikgKnhzZxwCeA0uNTx6GjM1ODM9NGV1emsUMjUuKCk0eTUvZxQuMycgZXV6eH5wYQdlZxx7HTArKzw0LGcTMD4sNWV1emsJhP0oaTEueS4/hOJ5OCUuNXk/J2VreWtwf3cEdmkcZR07Py4jeRgmMC48JgsoMDA/a2tnexIsNSg8KWtrZ2hjfnAadXoSZQIsKDAzLzQzKjRldXprFDA8Pz1nAys/KCo0JQk+IiIteg01Ijg3OmdvGCgsZwo4PixnKD96HS8uKnNra2doY3F0GnV6EmUGGxgIZWt5eBoIFHt2aXZ+bm8Ua2cCeB0vInkZJSY0MXhlZ2UVNScjKDd6CiYrNTMnIGV1enh+cGAHZWccexw7IiIqLjArInt2aWURMDYlZy84ei0uIHt2aXZ+YWsUa2cCeAImMzx6CzI0MXhlZ2UOLz0vIiszJyBnET8gIC8tKWtrZ2hjfn8adXoSZQIsKCY3Int2aWUTMT9pAS43OyVnBDYvJzMjNi0nZWt5a3B/cQR2aRxlDTslLC43PWkPIjg+OmVreXgGKSQ8eiApZzh6BS4hPC4gKiJ7dml2fmFqFGtnAngdIiN5HYrjNT0/OjMmPSYOhOMrPiw0Mzg+a2tnewkmK2t5LCApI3k1Ki9nLzs9MyI3eGVndmBtexpreQFrAyIpPyovInkXJiMie3ZpZQ0sKT1nBDg0bjNnHj89ZwI3NTwgL3t2aXZ+YWsUa2cCeB0vInkKJisuOj81Fyg1MyoiZXV6awoiKikoICJ5MydnJnkYJjMzNT9ra2doY35+GnV6EmUVNiIsMzM8eGVnZQ0yLGcLNjUiZWt5a3B/fgR2aRxlCC8sIil7dmllBjc1PS8iK3oGKSJ5GCAzIip6PS8ieR48NDN7dml2fmFqFBo6";
+const KEY = "mq-svar-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let st = {team:"", tips:Array(20).fill(""), tie:"", songs:Array.from({length:15},()=>["","",""]), code:"", over:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.tips) st = Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+$("tips").innerHTML = Q.map((q, i) =>
+  "<div class='q'><p>" + (i+1) + ". " + esc(q[0]) + "</p><div class='opts' data-i='" + i + "'>" +
+  SIGNS.map((s, j) => "<button type='button' data-s='" + s + "'><b>" + s + "</b>" + esc(q[j+1]) + "</button>").join("") +
+  "</div></div>").join("");
+$("songs").innerHTML = Array.from({length:15}, (_, i) =>
+  "<div class='song'><div class='n'>Låt " + (i+1) + "</div>" +
+  "<div><label for='a" + i + "'>Artist</label><input id='a" + i + "' data-i='" + i + "' data-k='0' autocomplete='off'></div>" +
+  "<div><label for='t" + i + "'>Titel</label><input id='t" + i + "' data-i='" + i + "' data-k='1' autocomplete='off'></div>" +
+  "<div class='yr'><label for='y" + i + "'>År</label><input id='y" + i + "' data-i='" + i + "' data-k='2' inputmode='numeric' autocomplete='off'></div></div>").join("");
+
+function paintTips(){
+  document.querySelectorAll(".opts").forEach(o => {
+    const i = +o.dataset.i;
+    o.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === st.tips[i]));
+  });
+}
+$("team").value = st.team; $("tie").value = st.tie; $("code").value = st.code;
+st.songs.forEach((r, i) => r.forEach((v, k) => { $(["a","t","y"][k] + i).value = v; }));
+paintTips();
+
+$("tips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.closest(".opts").dataset.i;
+  st.tips[i] = st.tips[i] === b.dataset.s ? "" : b.dataset.s; save(); paintTips();
+});
+$("songs").addEventListener("input", e => { const t = e.target; st.songs[+t.dataset.i][+t.dataset.k] = t.value; save(); });
+$("team").addEventListener("input", e => { st.team = e.target.value; save(); });
+$("tie").addEventListener("input", e => { st.tie = e.target.value; save(); });
+$("code").addEventListener("input", e => { st.code = e.target.value; save(); });
+
+function decode(code){
+  const k = new TextEncoder().encode(code.trim().toUpperCase());
+  if (!k.length) return null;
+  const raw = Uint8Array.from(atob(BLOB), c => c.charCodeAt(0));
+  const out = raw.map((b, i) => b ^ k[i % k.length]);
+  try { return JSON.parse(new TextDecoder().decode(out)); } catch (e) { return null; }
+}
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "");
+function lev(a, b){
+  const d = Array.from({length:a.length+1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function match(ans, keys){
+  const a = norm(ans); if (!a) return false;
+  return keys.split("|").some(k => { const n = norm(k); return a === n || lev(a, n) <= Math.max(1, Math.floor(n.length * 0.2)); });
+}
+
+let F = null;
+function grade(){
+  let tips = 0;
+  F.tips.forEach((r, i) => { if (st.tips[i] === r) tips++; });
+  let mus = 0;
+  const rows = F.songs.map((s, i) => {
+    const [a, t, y] = st.songs[i];
+    const auto = [match(a, s[0]), match(t, s[1]), /^\d{4}$/.test(String(y).trim()) && Math.abs(+y - s[2]) <= 2];
+    const pts = auto.map((v, k) => (i + "-" + k) in st.over ? st.over[i + "-" + k] : v);
+    mus += pts.filter(Boolean).length;
+    return { i, s, a, t, y, pts };
+  });
+  return { tips, mus, rows };
+}
+function show(){
+  const g = grade();
+  document.querySelectorAll(".opts").forEach(o => {
+    const r = F.tips[+o.dataset.i];
+    o.querySelectorAll("button").forEach(b => b.classList.toggle("right", b.dataset.s === r));
+  });
+  $("result").innerHTML =
+    "<div class='score'>" + (g.tips + g.mus) + " / 65<small>" + esc(st.team || "Ditt lag") + " · tipsrunda " + g.tips + "/20 · musikrunda " + g.mus + "/45 · utslagsfråga: " + esc(st.tie || "–") + " (rätt: " + F.tie + ")</small></div>" +
+    "<p class='fix'>Rätt svar i tipsrundan är markerade med grönt ovan. I musikrundan rättas stavningen generöst. Tryck på en poäng för att ändra den om något blev fel.</p>" +
+    g.rows.map(r =>
+      "<div class='q'><p>Låt " + (r.i+1) + ": " + esc(r.a || "–") + " · " + esc(r.t || "–") + " · " + esc(r.y || "–") + "</p>" +
+      ["Artist","Titel","År"].map((l, k) => "<button type='button' class='pt" + (r.pts[k] ? " y" : "") + "' data-p='" + r.i + "-" + k + "'>" + (r.pts[k] ? "✓ " : "✗ ") + l + "</button>").join("") +
+      "<div class='corr'>Rätt: " + esc(r.s[0].split("|")[0]) + " – " + esc(r.s[1].split("|").pop()) + " (" + r.s[2] + ")</div></div>").join("");
+}
+$("result").addEventListener("click", e => {
+  const b = e.target.closest(".pt"); if (!b || !F) return;
+  const id = b.dataset.p, g = grade(), [i, k] = id.split("-").map(Number);
+  st.over[id] = !g.rows[i].pts[k]; save(); show();
+});
+$("check").addEventListener("click", () => {
+  F = decode(st.code);
+  if (!F || !F.tips) { $("msg").textContent = "Fel kod. Kolla med quizledaren."; $("result").innerHTML = ""; return; }
+  $("msg").textContent = ""; show();
+  $("result").scrollIntoView({behavior:"smooth"});
+});
+if (st.code) { const f = decode(st.code); if (f && f.tips) { F = f; show(); } }
+}
+</script>
+</body>
+</html>

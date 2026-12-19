@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musikquiz – ledare</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--card:#221a35;--ink:#f4f0ff;--dim:#b3a8cc;--acc:#ff4f8b;--ok:#1ed760}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font:400 44px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.5px;margin:0}
+.sub{color:var(--dim);margin:4px 0 18px}
+.count{font:400 88px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc);text-align:center;margin:6px 0 0}
+.of{text-align:center;color:var(--dim);margin:0 0 14px}
+.player{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:80px;border:0}
+.cover{position:absolute;left:0;top:0;bottom:0;right:64px;background:var(--card);display:flex;align-items:center;padding:0 16px;font-weight:600;color:var(--dim);border-right:2px solid var(--acc)}
+.cover.off{display:none}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+button,.btn{font:600 17px Inter,system-ui,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 16px;cursor:pointer;color:var(--ink);background:var(--card);text-decoration:none;display:flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.big{background:var(--acc);color:#fff;font-size:19px}
+.timer{font:400 64px/1 "Bebas Neue",Impact,sans-serif;text-align:center;margin:14px 0 0;min-height:64px}
+.timer.done{color:var(--acc)}
+.ans{background:var(--card);border-radius:12px;padding:16px;margin-top:14px;display:none}
+.ans.show{display:block}
+.ans b{display:block;font-size:22px}
+.ans span{color:var(--dim)}
+.ans a{color:var(--ok);font-weight:600}
+.small{font-size:14px;min-height:44px}
+details{margin-top:28px;background:var(--card);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+ol{padding-left:22px;margin:10px 0 0}
+li{margin:6px 0}
+li a{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Musikrunda</h1>
+  <p class="sub">Ledarsida · bara för dig som spelar låtarna</p>
+  <details open>
+    <summary>Svarssidan för deltagarna</summary>
+    <p style="margin:8px 0">Låt alla skanna koden med kameran, eller skicka länken:</p>
+    <div id="qr" style="background:#fff;padding:12px;border-radius:12px;width:max-content;margin:0 auto"></div>
+    <p style="text-align:center;word-break:break-all"><a id="plink" style="color:var(--ok)"></a></p>
+  </details>
+
+  <p class="count" id="num">1</p>
+  <p class="of" id="of">av 15</p>
+
+  <div class="player">
+    <iframe id="sp" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager" title="Spotify-spelare"></iframe>
+    <div class="cover" id="cover">Hemlig låt – tryck ▶ till höger</div>
+  </div>
+  <p class="hint">Spela ungefär 30 sekunder och tryck sedan på Nästa låt när alla har hunnit skriva. Syns titeln ändå, eller går det inte att trycka på ▶? <a href="#" id="toggle" style="color:var(--dim)">Visa hela spelaren</a>.</p>
+
+  <div class="timer" id="timer"></div>
+  <div class="row">
+    <button id="tbtn">Starta 30 s</button>
+    <button id="show">Visa svaret</button>
+  </div>
+
+  <div class="ans" id="ans"></div>
+
+  <div class="row">
+    <button id="prev">← Föregående</button>
+    <button id="next" class="big">Nästa låt →</button>
+  </div>
+
+  <details>
+    <summary>Rättningskod (visa när alla är klara)</summary>
+    <p class="count" style="font-size:64px">ZIGGY</p>
+    <p class="of">Alla skriver in koden längst ner på svarssidan och får sin poäng direkt.</p>
+  </details>
+  <details>
+    <summary>Facit för alla låtar</summary>
+    <ol id="all"></ol>
+  </details>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const purl = new URL("./", location.href).href;
+document.getElementById("plink").href = purl; document.getElementById("plink").textContent = purl;
+try { new QRCode(document.getElementById("qr"), { text: purl, width: 200, height: 200 }); } catch (e) { document.getElementById("qr").style.display = "none"; }
+const songs = [
+  ["Dire Straits","Sultans of Swing",1978,"6cr6UDpkjEaMQ80OjWqEBQ"],
+  ["Gyllene Tider","När vi två blir en",1980,"2EKzS2s2VKnbQ7jxyk2WHi"],
+  ["David Bowie","”Heroes”",1977,"7Jh1bpe76CNTCgdgAdBw4Z"],
+  ["Eurythmics","Sweet Dreams (Are Made of This)",1983,"4SbnWCo2NGapRoStOcvb5A"],
+  ["ABBA","SOS",1975,"2c6BNK8IQjsFdUznUBDe4N"],
+  ["The Clash","London Calling",1979,"5jzma6gCzYtKB1DbEwFZKH"],
+  ["Freestyle","Vill ha dig",1981,"1ecJdAizaDklfgCVtEUQsG"],
+  ["Kate Bush","Wuthering Heights",1978,"5YSI1311X8t31PBjkBG4CZ"],
+  ["Europe","The Final Countdown",1986,"3MrRksHupTVEQ7YbA0FsZK"],
+  ["Talking Heads","Once in a Lifetime",1980,"38Ngied9rBORlAbLYNCl4k"],
+  ["Ted Gärdestad","Sol, vind och vatten",1972,"3IWvT6iwQkeNkUv1TtOVSe"],
+  ["Depeche Mode","Just Can't Get Enough",1981,"0qi4b1l0eT3jpzeNHeFXDT"],
+  ["The Police","Message in a Bottle",1979,"1oYYd2gnWZYrt89EBXdFiO"],
+  ["Roxette","The Look",1989,"1aYkkrAbPmMuorVz5HWIqE"],
+  ["Queen","Another One Bites the Dust",1980,"5vdp5UmvTsnMEMESIF2Ym7"]
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = id => "https://open.spotify.com/track/" + id;
+let i = 0, tick = null, left = 0;
+
+try { i = Math.min(14, Math.max(0, parseInt(localStorage.getItem("mq-i") || "0", 10) || 0)); } catch (e) {}
+
+function stopTimer(){ clearInterval(tick); tick = null; $("timer").textContent = ""; $("timer").classList.remove("done"); $("tbtn").textContent = "Starta 30 s"; }
+
+function render(){
+  const [a, t, y, id] = songs[i];
+  $("num").textContent = i + 1;
+  $("of").textContent = "av " + songs.length;
+  $("sp").src = "https://open.spotify.com/embed/track/" + id + "?utm_source=generator&theme=0";
+  $("cover").textContent = "Hemlig låt " + (i + 1) + " – tryck ▶ till höger";
+  $("cover").classList.remove("off");
+  $("toggle").textContent = "Visa hela spelaren";
+  $("ans").classList.remove("show");
+  $("ans").innerHTML = "<b>" + esc(a) + "</b><span>" + esc(t) + " · " + y + "</span><p style='margin:10px 0 0'><a href='" + link(id) + "'>Öppna i Spotify-appen</a></p>";
+  $("show").textContent = "Visa svaret";
+  $("prev").disabled = i === 0;
+  $("next").textContent = i === songs.length - 1 ? "Klart!" : "Nästa låt →";
+  stopTimer();
+  try { localStorage.setItem("mq-i", i); } catch (e) {}
+}
+
+$("next").addEventListener("click", () => { if (i < songs.length - 1) { i++; render(); window.scrollTo(0,0); } else { document.querySelector("details").open = true; } });
+$("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
+$("show").addEventListener("click", () => {
+  const s = $("ans").classList.toggle("show");
+  $("show").textContent = s ? "Dölj svaret" : "Visa svaret";
+});
+$("toggle").addEventListener("click", e => {
+  e.preventDefault();
+  const off = $("cover").classList.toggle("off");
+  $("toggle").textContent = off ? "Dölj titeln igen" : "Visa hela spelaren";
+});
+$("tbtn").addEventListener("click", () => {
+  if (tick) { stopTimer(); return; }
+  left = 30; $("timer").textContent = left; $("tbtn").textContent = "Stoppa";
+  tick = setInterval(() => {
+    left--;
+    if (left > 0) { $("timer").textContent = left; return; }
+    clearInterval(tick); tick = null;
+    $("timer").textContent = "Tiden är ute!"; $("timer").classList.add("done");
+    $("tbtn").textContent = "Starta 30 s";
+    try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch (e) {}
+  }, 1000);
+});
+
+$("all").innerHTML = songs.map(([a, t, y, id]) =>
+  "<li><b>" + esc(a) + "</b> – " + esc(t) + " (" + y + ") · <a href='" + link(id) + "'>Spotify</a></li>").join("");
+
+render();
+}
+</script>
+</body>
+</html>
