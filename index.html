@@ -14,7 +14,7 @@ h1{font:400 46px/1 "Bebas Neue",Impact,sans-serif;margin:0}
 h2{font:400 32px/1.1 "Bebas Neue",Impact,sans-serif;margin:34px 0 6px;color:var(--acc)}
 .sub{color:var(--dim);margin:4px 0 16px}
 label{display:block;font-weight:600;margin:12px 0 4px}
-input{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 input:focus{outline:2px solid var(--acc);border-color:transparent}
 .q{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
 .q p{margin:0 0 10px;font-weight:600}
@@ -28,7 +28,7 @@ input:focus{outline:2px solid var(--acc);border-color:transparent}
 .song{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;align-items:end}
 .song .n{grid-column:1/-1;font:400 24px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc)}
 .song label{margin:0 0 2px;font-size:13px;color:var(--dim)}
-.song input{padding:10px}
+.song input,.song select{padding:10px;appearance:auto}
 @media(max-width:420px){.song{grid-template-columns:1fr 1fr}.song .yr{grid-column:1/-1}}
 .go{font:600 18px Inter,system-ui,sans-serif;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--acc);color:#fff;margin-top:10px;cursor:pointer}
 .msg{color:var(--bad);min-height:24px;margin:8px 0 0}
@@ -59,7 +59,7 @@ input:focus{outline:2px solid var(--acc);border-color:transparent}
   <input id="tie" inputmode="numeric" placeholder="År">
 
   <h2>Del 2: Musikrunda</h2>
-  <p class="sub">Quizledaren spelar 15 låtar. Skriv artist, titel och år. Det ger 1 poäng var för artist och titel, och 1 bonuspoäng om året stämmer inom ±2 år.</p>
+  <p class="sub">Quizledaren spelar 15 låtar. Välj artist och titel i listorna och skriv in året. Det ger 1 poäng var för artist och titel, och 1 bonuspoäng om året stämmer inom ±2 år.</p>
   <div id="songs"></div>
 
   <h2>Rättning</h2>
@@ -97,8 +97,9 @@ const Q = [
  ["Vilket år splittrades Beatles officiellt?","1968","1970","1972"]
 ];
 const SIGNS = ["1","X","2"];
-const BLOB = "IWszLikpa31nAnh4ZWt5eHtla3l4eGVreXgRZWt5eBFla3l4e2VreXh4ZWt5eHtla3l4e2VreXgRZWt5eHhla3l4EWVreXh7ZWt5eBFla3l4eGVreXgRZWt5eHhla3l4e2VreXh4ZWt5eBFlGnV6azMuPHhzZ3ZgbHtrZ3spJikgKnhzZxwCeA0uNTx6GjM1ODM9NGV1emsUMjUuKCk0eTUvZxQuMycgZXV6eH5wYQdlZxx7HTArKzw0LGcTMD4sNWV1emsJhP0oaTEueS4/hOJ5OCUuNXk/J2VreWtwf3cEdmkcZR07Py4jeRgmMC48JgsoMDA/a2tnexIsNSg8KWtrZ2hjfnAadXoSZQIsKDAzLzQzKjRldXprFDA8Pz1nAys/KCo0JQk+IiIteg01Ijg3OmdvGCgsZwo4PixnKD96HS8uKnNra2doY3F0GnV6EmUGGxgIZWt5eBoIFHt2aXZ+bm8Ua2cCeB0vInkZJSY0MXhlZ2UVNScjKDd6CiYrNTMnIGV1enh+cGAHZWccexw7IiIqLjArInt2aWURMDYlZy84ei0uIHt2aXZ+YWsUa2cCeAImMzx6CzI0MXhlZ2UOLz0vIiszJyBnET8gIC8tKWtrZ2hjfn8adXoSZQIsKCY3Int2aWUTMT9pAS43OyVnBDYvJzMjNi0nZWt5a3B/cQR2aRxlDTslLC43PWkPIjg+OmVreXgGKSQ8eiApZzh6BS4hPC4gKiJ7dml2fmFqFGtnAngdIiN5HYrjNT0/OjMmPSYOhOMrPiw0Mzg+a2tnewkmK2t5LCApI3k1Ki9nLzs9MyI3eGVndmBtexpreQFrAyIpPyovInkXJiMie3ZpZQ0sKT1nBDg0bjNnHj89ZwI3NTwgL3t2aXZ+YWsUa2cCeB0vInkKJisuOj81Fyg1MyoiZXV6awoiKikoICJ5MydnJnkYJjMzNT9ra2doY35+GnV6EmUVNiIsMzM8eGVnZQ0yLGcLNjUiZWt5a3B/fgR2aRxlCC8sIil7dmllBjc1PS8iK3oGKSJ5GCAzIip6PS8ieR48NDN7dml2fmFqFBo6";
-const KEY = "mq-svar-v1";
+const BLOB = "IWszLikpa31nAnh4ZWt5eHtla3l4eGVreXgRZWt5eBFla3l4e2VreXh4ZWt5eHtla3l4e2VreXgRZWt5eHhla3l4EWVreXh7ZWt5eBFla3l4eGVreXgRZWt5eHhla3l4e2VreXh4ZWt5eBFlGnV6azMuPHhzZ3ZgbHtrZ3spJikgKnhzZxwCeA0uNTx6GjM1ODM9NGV1emsUMjUuKCk0eTUvZxQuMycgZXV6eH5wYQdlZxx7HTArKzw0LGcTMD4sNWV1emsJhP0oaTEueS4/hOJ5OCUuNXk/J2VreWtwf3cEdmkcZR07Py4jeRgmMC48eGVnZRE/OygiKnhlZ3ZgbX4aa3kBawIyKyM9LyowOTpla3l4GjAiPC5pAzU8OyQ0Z3EbOyJnFDstImc2PGkTLzApYGVreWtwf3QEdmkcZRgYCwZldXprFAgKeGVndmBtfBpreQFrEy88egorJioya2tnexYmKSM2NGkEJjU2ICkge3Zpdn5uYxRrZwJ4DzUiPCk9Pis8eGVnZQ8zJStnMTtpIy4+eGVndmBieBpreQFrDCYtP2kFMioya2tnew08My88KCApIHkSLC4gMS46ZWt5a3BwfwR2aRxlHC87KDc8eGVnZQ0yLGcBMDQoK2caNTwpMz01PilldXp4fn9vB2VnHHsOKCssMDQuZw88Oy00ZXV6awgpOj9pLil5O2kLLj8/PS4qPHhlZ3ZgYnkaa3kBaxMiPXoOhOMrPiw0Mzg+a2tnewkmK2t5LCApI3k1Ki9nLzs9MyI3eGVndmBtexpreQFrAyIpPyovInkXJiMie3ZpZQ0sKT1nBDg0bjNnHj89ZwI3NTwgL3t2aXZ+YWsUa2cCeB0vInkKJisuOj9ra2d7Fyw0NDg9LGcuN3ooZwU2Lj0rInt2aXZ+bmMUa2cCeBsoPzwuPSJldXprEy88egUoKDJ4ZWd2YGJwGmt5AWsWMjw/J2VreXgIKSgtMiw1ZxY0LGcFMC4sNGctMixnAywpPWVreWtwf3cEBzQ=";
+const OPTS = [[["Dire Straits", "Eagles", "Electric Light Orchestra", "Fleetwood Mac", "The Police", "Status Quo", "Steely Dan", "Supertramp", "Thin Lizzy", "Toto"], ["Dreams", "Hold the Line", "Hotel California", "Lady Writer", "Money for Nothing", "Mr. Blue Sky", "Rockin' All Over the World", "Romeo and Juliet", "Sultans of Swing", "Walk of Life"]], [["Docenterna", "Eva Dahlgren", "Freestyle", "Gyllene Tider", "Lasse Holm", "Magnus Uggla", "Noice", "Ratata", "Roxette", "Tomas Ledin"], ["(Kom så ska vi) Leva livet", "Det är över nu", "Flickorna på TV2", "Himmel No. 7", "Juni, juli, augusti", "Ljudet av ett annat hjärta", "När vi två blir en", "Snurra min jord", "Sommaren är kort", "Sommartider"]], [["Brian Eno", "David Bowie", "Elton John", "Iggy Pop", "Kraftwerk", "Lou Reed", "Roxy Music", "Simple Minds", "T. Rex", "Ultravox"], ["Ashes to Ashes", "Changes", "Heroes", "Let's Dance", "Life on Mars?", "Lust for Life", "The Passenger", "Rebel Rebel", "Space Oddity", "Starman"]], [["Alphaville", "Culture Club", "Duran Duran", "Eurythmics", "The Human League", "Pet Shop Boys", "Soft Cell", "Spandau Ballet", "Tears for Fears", "Yazoo"], ["Don't You Want Me", "Forever Young", "Here Comes the Rain Again", "Love Is a Stranger", "Mad World", "Only You", "Sweet Dreams (Are Made of This)", "Tainted Love", "There Must Be an Angel", "True"]], [["ABBA", "Bay City Rollers", "Bee Gees", "Boney M", "Brotherhood of Man", "The Carpenters", "Hep Stars", "Mud", "Smokie", "Sweet"], ["Dancing Queen", "Fernando", "Honey, Honey", "Knowing Me, Knowing You", "Mamma Mia", "Money, Money, Money", "Ring Ring", "SOS", "Take a Chance on Me", "Waterloo"]], [["Buzzcocks", "The Clash", "The Damned", "Elvis Costello", "The Jam", "Ramones", "Sex Pistols", "Siouxsie and the Banshees", "The Specials", "The Stranglers"], ["Anarchy in the U.K.", "Blitzkrieg Bop", "Ghost Town", "God Save the Queen", "Going Underground", "London Calling", "Rock the Casbah", "Should I Stay or Should I Go", "Train in Vain", "White Riot"]], [["Docenterna", "Freestyle", "Herreys", "Kikki Danielsson", "Lustans Lakejer", "Magnus Uggla", "Noice", "Ratata", "Tomas Ledin", "Trance Dance"], ["Bubblar", "Diamanter", "Diggi-Loo Diggi-Ley", "Fantasi", "Främling", "Nära dig", "Rider omkring", "Telefon", "Vill ha dig", "Ögon som glittrar"]], [["Annie Lennox", "Blondie", "Bonnie Tyler", "Cyndi Lauper", "Kate Bush", "Kim Wilde", "Olivia Newton-John", "Pat Benatar", "Sinéad O'Connor", "Stevie Nicks"], ["Babooshka", "Call Me", "Heart of Glass", "Hit Me with Your Best Shot", "Kids in America", "The Man with the Child in His Eyes", "Running Up That Hill", "Total Eclipse of the Heart", "Wuthering Heights", "Xanadu"]], [["Bon Jovi", "Def Leppard", "Europe", "Journey", "Scorpions", "Survivor", "Toto", "Treat", "Van Halen", "Whitesnake"], ["Carrie", "Don't Stop Believin'", "Eye of the Tiger", "The Final Countdown", "Here I Go Again", "Jump", "Livin' on a Prayer", "Pour Some Sugar on Me", "Rock the Night", "Wind of Change"]], [["The B-52's", "Blondie", "The Cars", "Devo", "Gang of Four", "R.E.M.", "Talking Heads", "Television", "Tom Tom Club", "XTC"], ["Burning Down the House", "Genius of Love", "Just What I Needed", "Making Plans for Nigel", "Once in a Lifetime", "Psycho Killer", "Road to Nowhere", "Rock Lobster", "This Must Be the Place", "Whip It"]], [["Anni-Frid Lyngstad", "Björn Skifs", "Harpo", "Hasse Andersson", "Jerry Williams", "Lasse Berghagen", "Lasse Holm", "Pugh Rogefeldt", "Ted Gärdestad", "Tomas Ledin"], ["Dinga linga Lena", "Himlen är oskyldigt blå", "Hooked on a Feeling", "Jag vill ha en egen måne", "Kaliforniens guld", "Moviestar", "Oh, vilken härlig da'", "Sol, vind och vatten", "Sommaren är kort", "Teddybjörnen Fredriksson"]], [["A-ha", "Depeche Mode", "Duran Duran", "Erasure", "The Human League", "New Order", "OMD", "Soft Cell", "Ultravox", "Visage"], ["A Little Respect", "Blue Monday", "Enjoy the Silence", "Enola Gay", "Fade to Grey", "Just Can't Get Enough", "People Are People", "Personal Jesus", "Take On Me", "Vienna"]], [["The Cure", "The Jam", "Joe Jackson", "Madness", "Men at Work", "The Police", "The Pretenders", "Simple Minds", "U2", "UB40"], ["Can't Stand Losing You", "Don't Stand So Close to Me", "Down Under", "Every Breath You Take", "Message in a Bottle", "Our House", "Red Red Wine", "Roxanne", "Sunday Bloody Sunday", "Walking on the Moon"]], [["Agnetha Fältskog", "Bananarama", "The Bangles", "Belinda Carlisle", "Eva Dahlgren", "Heart", "Kim Wilde", "Ratata", "Roxette", "Tone Norum"], ["Alone", "Dangerous", "Dressed for Success", "Heaven Is a Place on Earth", "It Must Have Been Love", "Joyride", "Listen to Your Heart", "The Look", "Venus", "Walk Like an Egyptian"]], [["AC/DC", "Aerosmith", "Deep Purple", "Electric Light Orchestra", "Kiss", "Led Zeppelin", "Queen", "Rainbow", "Status Quo", "Van Halen"], ["Another One Bites the Dust", "Bohemian Rhapsody", "Crazy Little Thing Called Love", "Don't Stop Me Now", "Highway to Hell", "I Want to Break Free", "Killer Queen", "Radio Ga Ga", "Under Pressure", "We Will Rock You"]]];
+const KEY = "mq-svar-v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -110,10 +111,11 @@ $("tips").innerHTML = Q.map((q, i) =>
   "<div class='q'><p>" + (i+1) + ". " + esc(q[0]) + "</p><div class='opts' data-i='" + i + "'>" +
   SIGNS.map((s, j) => "<button type='button' data-s='" + s + "'><b>" + s + "</b>" + esc(q[j+1]) + "</button>").join("") +
   "</div></div>").join("");
-$("songs").innerHTML = Array.from({length:15}, (_, i) =>
+const sel = (id, i, k, list) => "<select id='" + id + "' data-i='" + i + "' data-k='" + k + "'><option value=''>– välj –</option>" + list.map(o => "<option>" + esc(o) + "</option>").join("") + "</select>";
+$("songs").innerHTML = OPTS.map((o, i) =>
   "<div class='song'><div class='n'>Låt " + (i+1) + "</div>" +
-  "<div><label for='a" + i + "'>Artist</label><input id='a" + i + "' data-i='" + i + "' data-k='0' autocomplete='off'></div>" +
-  "<div><label for='t" + i + "'>Titel</label><input id='t" + i + "' data-i='" + i + "' data-k='1' autocomplete='off'></div>" +
+  "<div><label for='a" + i + "'>Artist</label>" + sel("a" + i, i, 0, o[0]) + "</div>" +
+  "<div><label for='t" + i + "'>Titel</label>" + sel("t" + i, i, 1, o[1]) + "</div>" +
   "<div class='yr'><label for='y" + i + "'>År</label><input id='y" + i + "' data-i='" + i + "' data-k='2' inputmode='numeric' autocomplete='off'></div></div>").join("");
 
 function paintTips(){
@@ -131,6 +133,7 @@ $("tips").addEventListener("click", e => {
   const i = +b.closest(".opts").dataset.i;
   st.tips[i] = st.tips[i] === b.dataset.s ? "" : b.dataset.s; save(); paintTips();
 });
+$("songs").addEventListener("change", e => { const t = e.target; st.songs[+t.dataset.i][+t.dataset.k] = t.value; save(); });
 $("songs").addEventListener("input", e => { const t = e.target; st.songs[+t.dataset.i][+t.dataset.k] = t.value; save(); });
 $("team").addEventListener("input", e => { st.team = e.target.value; save(); });
 $("tie").addEventListener("input", e => { st.tie = e.target.value; save(); });
@@ -178,7 +181,7 @@ function show(){
   });
   $("result").innerHTML =
     "<div class='score'>" + (g.tips + g.mus) + " / 65<small>" + esc(st.team || "Ditt lag") + " · tipsrunda " + g.tips + "/20 · musikrunda " + g.mus + "/45 · utslagsfråga: " + esc(st.tie || "–") + " (rätt: " + F.tie + ")</small></div>" +
-    "<p class='fix'>Rätt svar i tipsrundan är markerade med grönt ovan. I musikrundan rättas stavningen generöst. Tryck på en poäng för att ändra den om något blev fel.</p>" +
+    "<p class='fix'>Rätt svar i tipsrundan är markerade med grönt ovan. Tryck på en poäng om du behöver ändra den.</p>" +
     g.rows.map(r =>
       "<div class='q'><p>Låt " + (r.i+1) + ": " + esc(r.a || "–") + " · " + esc(r.t || "–") + " · " + esc(r.y || "–") + "</p>" +
       ["Artist","Titel","År"].map((l, k) => "<button type='button' class='pt" + (r.pts[k] ? " y" : "") + "' data-p='" + r.i + "-" + k + "'>" + (r.pts[k] ? "✓ " : "✗ ") + l + "</button>").join("") +
